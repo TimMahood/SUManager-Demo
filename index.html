@@ -10,224 +10,343 @@
 </script>
 <style>
 /* ==========================================================================
-   Software Update Manager - Belfast Health and Social Care Trust theme
-   Light theme (default) uses the Trust website palette:
-     purple #813292, deep plum #51024E, warm off-white #F3F3EE, Lato type.
-   Dark theme is the original Software Update Manager navy and teal.
-   Theme is chosen per user (user menu or Options): light / dark / system.
+   Software Update Manager - styles
+   One design system for every page: tokens first, then the base, layout and
+   shared components, then the few things only one page needs.
+   Light (default): Belfast Trust purple on warm neutrals.
+   Dark: the classic navy and teal.
+   The theme is chosen per user (user menu or Options): light / dark / system.
    ========================================================================== */
+
+/* ---------- Tokens ---------- */
 :root, html[data-theme="light"] {
-  --bg: #f3f3ee; --surface: #ffffff; --surface-2: #f8f7f3; --border: #e3e0d8; --text: #1c1c1c; --heading: #3e3e3e; --muted: #5c5d5f;
-  --accent: #813292; --accent-strong: #51024e; --accent-soft: #f4e9f6; --on-accent: #ffffff;
-  --ok: #1e7b45; --ok-soft: #e2f3e8; --warn: #95560a; --warn-soft: #fbefd8; --err: #b3261e; --err-soft: #fbe6e4;
-  --info: #2a5ea8; --info-soft: #e5edf8;
-  --sidebar: #ffffff; --sidebar-text: #3e3e3e; --sidebar-hover: #f6f1f7; --sidebar-active: #f4e9f6; --sidebar-active-text: #51024e;
-  --footer-bg: #813292; --footer-text: #ffffff;
-  --radius: 8px; --shadow: 0 1px 2px rgba(40, 20, 45, .05), 0 1px 3px rgba(40, 20, 45, .07);
-  --font: Lato, "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  /* chart series (fixed order, colour-vision checked) and the "unknown" status grey */
+  --bg: #f5f4f0; --surface: #ffffff; --surface-2: #f8f7f4; --surface-3: #efede7; --border: #e4e1d9; --border-strong: #cfcbc0;
+  --text: #1f1d22; --heading: #17151a; --muted: #625e68;
+  --accent: #813292; --accent-strong: #5e1d6c; --accent-soft: #f3e9f5; --on-accent: #ffffff;
+  --ok: #1c7a45; --ok-soft: #e3f3e9; --warn: #8f530a; --warn-soft: #fbf0db; --err: #b3261e; --err-soft: #fbe7e5;
+  --info: #285ca6; --info-soft: #e6eef9;
+  --sidebar: #ffffff; --sidebar-text: #3b3840; --sidebar-hover: #f5f2f6; --sidebar-active: #f3e9f5; --sidebar-active-text: #5e1d6c;
+  --footer-bg: transparent; --footer-text: #625e68;
   --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100; --c5: #e87ba4; --c6: #008300; --c7: #4a3aa7; --c8: #e34948;
   --unknown: #9aa4ad;
+  --shadow-lg: 0 18px 48px rgba(31, 18, 36, .18), 0 2px 6px rgba(31, 18, 36, .08);
+  --overlay: rgba(24, 14, 28, .5);
   color-scheme: light;
 }
-/* Dark - the original navy and teal */
 html[data-theme="dark"] {
-  --bg: #0b1218; --surface: #111b23; --surface-2: #0e171e; --border: #22323e; --text: #e3eaef; --heading: #f0f4f7; --muted: #8fa3b2;
-  --accent: #2db2cf; --accent-strong: #63c9df; --accent-soft: #0f303a; --on-accent: #ffffff;
-  --ok: #4ed38a; --ok-soft: #10291b; --warn: #f2b84b; --warn-soft: #2d2311; --err: #f47b70; --err-soft: #2f1513;
-  --info: #6aa5f4; --info-soft: #132439;
-  --sidebar: #071a22; --sidebar-text: #c3d2da; --sidebar-hover: rgba(255, 255, 255, .06); --sidebar-active: rgba(45, 178, 207, .2); --sidebar-active-text: #ffffff;
-  --footer-bg: #071a22; --footer-text: #c3d2da;
+  --bg: #0a1117; --surface: #101a22; --surface-2: #0d161d; --surface-3: #16232d; --border: #203039; --border-strong: #2f4350;
+  --text: #dde6ec; --heading: #f1f5f8; --muted: #8ea1ae;
+  --accent: #2db2cf; --accent-strong: #6dcde2; --accent-soft: #0f2f39; --on-accent: #04171d;
+  --ok: #4ed38a; --ok-soft: #0f281a; --warn: #f2b84b; --warn-soft: #2b2210; --err: #f47b70; --err-soft: #2e1513;
+  --info: #6aa5f4; --info-soft: #122338;
+  --sidebar: #0c151c; --sidebar-text: #c3d1d9; --sidebar-hover: rgba(255, 255, 255, .05); --sidebar-active: rgba(45, 178, 207, .16); --sidebar-active-text: #ffffff;
+  --footer-bg: transparent; --footer-text: #8ea1ae;
   --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500; --c5: #d55181; --c6: #008300; --c7: #9085e9; --c8: #e66767;
   --unknown: #5f6d78;
-  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, .5);
+  --overlay: rgba(0, 0, 0, .6);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   html[data-theme="system"] {
-    --bg: #0b1218; --surface: #111b23; --surface-2: #0e171e; --border: #22323e; --text: #e3eaef; --heading: #f0f4f7; --muted: #8fa3b2;
-    --accent: #2db2cf; --accent-strong: #63c9df; --accent-soft: #0f303a; --on-accent: #ffffff;
-    --ok: #4ed38a; --ok-soft: #10291b; --warn: #f2b84b; --warn-soft: #2d2311; --err: #f47b70; --err-soft: #2f1513;
-    --info: #6aa5f4; --info-soft: #132439;
-    --sidebar: #071a22; --sidebar-text: #c3d2da; --sidebar-hover: rgba(255, 255, 255, .06); --sidebar-active: rgba(45, 178, 207, .2); --sidebar-active-text: #ffffff;
-    --footer-bg: #071a22; --footer-text: #c3d2da;
+    --bg: #0a1117; --surface: #101a22; --surface-2: #0d161d; --surface-3: #16232d; --border: #203039; --border-strong: #2f4350;
+    --text: #dde6ec; --heading: #f1f5f8; --muted: #8ea1ae;
+    --accent: #2db2cf; --accent-strong: #6dcde2; --accent-soft: #0f2f39; --on-accent: #04171d;
+    --ok: #4ed38a; --ok-soft: #0f281a; --warn: #f2b84b; --warn-soft: #2b2210; --err: #f47b70; --err-soft: #2e1513;
+    --info: #6aa5f4; --info-soft: #122338;
+    --sidebar: #0c151c; --sidebar-text: #c3d1d9; --sidebar-hover: rgba(255, 255, 255, .05); --sidebar-active: rgba(45, 178, 207, .16); --sidebar-active-text: #ffffff;
+    --footer-bg: transparent; --footer-text: #8ea1ae;
     --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500; --c5: #d55181; --c6: #008300; --c7: #9085e9; --c8: #e66767;
     --unknown: #5f6d78;
-    --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --shadow-lg: 0 18px 48px rgba(0, 0, 0, .5);
+    --overlay: rgba(0, 0, 0, .6);
     color-scheme: dark;
   }
 }
+:root {
+  --font: "Segoe UI Variable Text", "Segoe UI", Lato, system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, Consolas, monospace;
+  --radius: 12px; --radius-sm: 8px; --radius-xs: 6px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  --shadow-hover: 0 4px 16px rgba(16, 24, 40, .08);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
 
+/* ---------- Base ---------- */
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { font: 14px/1.55 var(--font); background: var(--bg); color: var(--text); }
-h1, h2, h3, h4 { color: var(--heading); }
+body { font: 14px/1.5 var(--font); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { color: var(--heading); letter-spacing: -.01em; line-height: 1.25; }
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--border); padding: 0 4px; border-radius: 4px; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-3); padding: 1px 5px; border-radius: 5px; }
 .hidden { display: none !important; }
 .muted { color: var(--muted); }
 .mono { font-family: var(--mono); font-size: 12.5px; }
 .nowrap { white-space: nowrap; }
+.hint { font-weight: 400; font-size: 12px; color: var(--muted); }
+.err-text { color: var(--err); }
+.ok-text { color: var(--ok); margin: 0; }
+.ok-line { color: var(--ok); font-weight: 500; }
+tr.muted td { color: var(--muted); }
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
 
 /* ---------- Layout ---------- */
-.app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--sidebar) 247px, var(--border) 247px, var(--border) 248px, transparent 248px); }
-.sidebar { background: var(--sidebar); color: var(--sidebar-text); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 18px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-top: 4px solid var(--accent); }
-.brand { padding: 2px 8px 18px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
-.brand .logo-img { display: block; width: 100%; max-width: 200px; height: auto; margin-bottom: 12px; }
+.app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { background: var(--sidebar); color: var(--sidebar-text); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px 12px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; box-shadow: inset 0 3px 0 var(--accent); }
+.brand { padding: 6px 8px 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+.brand .logo-img { display: block; width: 100%; max-width: 168px; height: auto; margin-bottom: 10px; }
 /* The logo has a white background - in dark mode it sits on its own white panel */
-html[data-theme="dark"] .brand .logo-img { background: #fff; padding: 6px 8px; border-radius: 6px; }
-@media (prefers-color-scheme: dark) { html[data-theme="system"] .brand .logo-img { background: #fff; padding: 6px 8px; border-radius: 6px; } }
-.brand .logo-text { font-weight: 700; color: var(--accent); line-height: 1.2; font-size: 13px; margin-bottom: 10px; }
-.brand strong { display: block; color: var(--heading); font-size: 15px; }
+html[data-theme="dark"] .brand .logo-img { background: #fff; padding: 6px 8px; border-radius: 8px; }
+@media (prefers-color-scheme: dark) { html[data-theme="system"] .brand .logo-img { background: #fff; padding: 6px 8px; border-radius: 8px; } }
+.brand .logo-text { font-weight: 700; color: var(--accent); line-height: 1.2; font-size: 13px; margin-bottom: 8px; }
+.brand strong { display: block; color: var(--heading); font-size: 14px; font-weight: 650; letter-spacing: -.005em; }
 .brand span { font-size: 12px; color: var(--muted); }
-#nav a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 6px; color: inherit; text-decoration: none; margin-bottom: 2px; border-left: 3px solid transparent; }
+#nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--radius-sm); color: inherit; text-decoration: none; margin-bottom: 1px; font-size: 13.5px; transition: background .12s, color .12s; }
 #nav a:hover { background: var(--sidebar-hover); }
-#nav a.active { background: var(--sidebar-active); color: var(--sidebar-active-text); border-left-color: var(--accent); font-weight: 700; }
-#nav svg { width: 18px; height: 18px; fill: currentColor; flex: none; opacity: .85; }
-#nav .nav-sep { height: 1px; background: var(--border); margin: 10px 4px; }
+#nav a.active { background: var(--sidebar-active); color: var(--sidebar-active-text); font-weight: 600; }
+#nav svg { width: 17px; height: 17px; fill: currentColor; flex: none; opacity: .6; }
+#nav a.active svg { opacity: 1; }
+#nav a:focus-visible { outline: none; box-shadow: var(--ring); }
+#nav .nav-sep { height: 0; margin: 8px 0 0; }
+#nav .nav-head { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 10px 5px; opacity: .85; }
 .user { margin-top: auto; padding: 10px 0 0; border-top: 1px solid var(--border); }
-.user-btn { width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: 0; border-radius: 6px; padding: 8px; font: inherit; color: var(--sidebar-text); cursor: pointer; text-align: left; }
+.user-btn { width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: 0; border-radius: var(--radius-sm); padding: 8px; font: inherit; color: var(--sidebar-text); cursor: pointer; text-align: left; }
 .user-btn:hover, .user-btn[aria-expanded="true"], .user-btn.active { background: var(--sidebar-hover); }
+.user-btn:focus-visible { outline: none; box-shadow: var(--ring); }
 .user-btn .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
 .user-btn .who { flex: 1; min-width: 0; font-size: 12px; line-height: 1.35; }
-.user-btn .who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.user-btn .who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .user-btn .who span { color: var(--muted); }
 .user-btn .caret { opacity: .6; font-size: 11px; }
-.user-menu { position: fixed; z-index: 40; min-width: 230px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18); padding: 6px; }
-.user-menu a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 13.5px; }
-.user-menu a:hover, .user-menu a:focus-visible { background: var(--surface-2); outline: none; }
-.user-menu svg { width: 16px; height: 16px; fill: currentColor; opacity: .75; flex: none; }
+.user-menu { position: fixed; z-index: 40; min-width: 230px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 6px; }
+.user-menu a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--radius-xs); color: var(--text); text-decoration: none; font-size: 13.5px; }
+.user-menu a:hover, .user-menu a:focus-visible { background: var(--surface-3); outline: none; }
+.user-menu svg { width: 16px; height: 16px; fill: currentColor; opacity: .7; flex: none; }
 .user-menu .sep { height: 1px; background: var(--border); margin: 6px 4px; }
-.user-menu .menu-label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; padding: 4px 10px 6px; }
+.user-menu .menu-label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 650; padding: 4px 10px 6px; }
 .user-menu .segmented { margin: 0 6px 4px; display: flex; }
 .user-menu .segmented button { flex: 1; padding: 5px 6px; font-size: 12px; }
 .user-menu .menu-user { padding: 6px 10px 8px; font-size: 13px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
 .user-menu .menu-user span { display: block; font-size: 12px; color: var(--muted); }
 .user-menu .menu-foot { font-size: 11.5px; color: var(--muted); padding: 6px 10px 2px; }
 .main-col { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
-main { padding: 24px 32px 40px; min-width: 0; flex: 1; }
-.banner { background: var(--warn-soft); color: var(--warn); border-radius: 6px; padding: 8px 14px; margin-bottom: 16px; font-weight: 700; font-size: 13px; }
-.site-footer { background: var(--footer-bg); color: var(--footer-text); padding: 14px 32px; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
-.site-footer strong { font-weight: 700; }
+main { padding: 26px 36px 40px; min-width: 0; flex: 1; }
+#content { max-width: 1480px; margin: 0 auto; }
+.banner { max-width: 1480px; margin: 0 auto 18px; background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 22%, transparent); border-radius: var(--radius-sm); padding: 6px 12px; font-weight: 600; font-size: 12.5px; }
+.banner.bg-banner { background: var(--err-soft); color: var(--err); border-color: color-mix(in srgb, var(--err) 25%, transparent); }
+.site-footer { background: var(--footer-bg); color: var(--footer-text); border-top: 1px solid var(--border); padding: 14px 36px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+.site-footer strong { font-weight: 650; color: var(--text); }
 .site-footer .sep { opacity: .5; }
-.site-footer a { color: var(--footer-text); text-decoration: underline; }
+.site-footer a { color: inherit; text-decoration: underline; }
 
-/* ---------- Page furniture ---------- */
-.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
-.page-head h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
-.page-head p { margin: 2px 0 0; color: var(--muted); }
-.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
-.panel > h3 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* ---------- Page structure ---------- */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.page-head h1 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -.02em; }
+.page-head p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; max-width: 780px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 16px; min-width: 0; }
+.panel > h3 { margin: 0 0 14px; font-size: 15px; font-weight: 650; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .panel > h3 .right { margin-left: auto; font-weight: 400; font-size: 13px; }
-.panel > p.lead { margin: -6px 0 14px; color: var(--muted); font-size: 13px; }
-.hint { font-weight: 400; font-size: 12px; color: var(--muted); }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; }
-.card .label { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
-.card .value { font-size: 18px; font-weight: 700; margin: 4px 0 2px; color: var(--heading); }
-.card .sub { color: var(--muted); font-size: 12px; }
+.panel > h3 .tools { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; font-weight: 400; }
+.panel > p.lead { margin: -6px 0 14px; color: var(--muted); font-size: 13px; line-height: 1.55; max-width: 900px; }
+.panel.inset { background: var(--surface-2); box-shadow: none; padding: 12px 14px; margin: 0 0 12px; }
+.panel.alert-panel { box-shadow: inset 3px 0 0 var(--warn), var(--shadow); }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .grid2 > .panel { margin-bottom: 0; }
-.kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 22px; }
-.kv > div > span:not(.badge) { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+
+/* Stat tiles: one look everywhere (cards, KPIs, facts, ring tiles) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; position: relative; min-width: 0; }
+.card .label, .kpi .label { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.card .value { font-size: 20px; font-weight: 650; margin: 4px 0 2px; color: var(--heading); letter-spacing: -.01em; line-height: 1.25; }
+.card .sub, .kpi .sub { color: var(--muted); font-size: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 10px; }
+.kpi { border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border); }
+.kpi .value { font-size: 24px; font-weight: 650; margin: 2px 0; color: var(--heading); letter-spacing: -.01em; }
+.kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 24px; }
+.kv > div > span:not(.badge) { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 1px; }
 .kv > div { overflow-wrap: anywhere; }
 
 /* ---------- Controls ---------- */
-.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 7px 14px; border-radius: 6px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; text-decoration: none; }
-.btn:hover { background: var(--surface-2); border-color: var(--accent); text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); padding: 6px 14px; border-radius: var(--radius-sm); font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background .12s, border-color .12s, box-shadow .12s, color .12s; }
+.btn:hover { background: var(--surface-2); border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong)); text-decoration: none; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
 .btn.danger { background: var(--err); border-color: var(--err); color: #fff; }
+.btn.danger:hover { background: color-mix(in srgb, var(--err) 85%, #000); }
 .btn.danger-ghost { color: var(--err); }
-.btn.small { padding: 3px 9px; font-size: 12px; }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
-.icon-btn { border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 2px 8px; border-radius: 6px; line-height: 1; }
-.icon-btn:hover { background: var(--surface-2); color: var(--err); }
-input, select, textarea { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; }
-input:focus, select:focus, textarea:focus, .btn:focus-visible, #nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn.danger-ghost:hover { border-color: var(--err); background: var(--err-soft); }
+.btn.small { min-height: 28px; padding: 3px 10px; font-size: 12.5px; border-radius: var(--radius-xs); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:not(.primary):not(.danger):disabled:hover { background: var(--surface); border-color: var(--border-strong); }
+.btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); }
+.btn.danger:disabled:hover { background: var(--err); }
+.icon-btn { border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 2px 8px; border-radius: var(--radius-xs); line-height: 1; }
+.icon-btn:hover { background: var(--surface-3); color: var(--text); }
+.btn:focus-visible, .chip:focus-visible, .icon-btn:focus-visible, .tabs button:focus-visible, .segmented button:focus-visible { outline: none; box-shadow: var(--ring); border-color: var(--accent); }
+input, select, textarea { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 10px; min-height: 34px; transition: border-color .12s, box-shadow .12s; }
+input[type=checkbox], input[type=radio] { min-height: 0; accent-color: var(--accent); }
+input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 40%, var(--border-strong)); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .75; }
 textarea { width: 100%; min-height: 70px; resize: vertical; }
 .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .toolbar.end { margin-top: 12px; }
 .spacer { flex: 1; }
 .filter { font-size: 13px; padding: 5px 10px; min-width: 220px; margin-left: auto; font-weight: 400; }
 label.check { display: inline-flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: 13px; }
-label.check input { margin-top: 3px; accent-color: var(--accent); }
+label.check input { margin-top: 3px; }
 .field { display: block; margin: 12px 0; }
-.field > span { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+.field > span { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; color: var(--heading); }
 .field input, .field select { width: 100%; }
 .field input[type=checkbox] { width: auto; }
-.field small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.field small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.45; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 20px; }
 .form-grid .field { margin: 8px 0; }
 .search { display: flex; gap: 8px; max-width: 640px; }
-.search input { flex: 1; font-size: 15px; padding: 10px 12px; text-transform: uppercase; }
+.search input { flex: 1; font-size: 15px; padding: 9px 14px; min-height: 42px; text-transform: uppercase; }
 .search input::placeholder { text-transform: none; }
-.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-.segmented button { border: 0; background: var(--surface); color: var(--text); padding: 7px 16px; font: inherit; font-size: 13px; cursor: pointer; border-right: 1px solid var(--border); }
-.segmented button:last-child { border-right: 0; }
-.segmented button.active { background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.sticky-save { position: sticky; bottom: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 -4px 14px rgba(0, 0, 0, .06); padding: 12px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; z-index: 4; }
+.search .btn { min-height: 42px; padding: 6px 20px; }
+.segmented { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface-3); border-radius: var(--radius-sm); }
+.segmented button { border: 0; background: transparent; color: var(--muted); padding: 5px 14px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: var(--radius-xs); }
+.segmented button:hover { color: var(--text); }
+.segmented button.active { background: var(--surface); color: var(--heading); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+select.compact { font-size: 12.5px; padding: 3px 6px; font-weight: 400; min-height: 28px; }
+.sticky-save { position: sticky; bottom: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 12px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; z-index: 4; }
 
 /* ---------- Badges, chips, alerts ---------- */
-.badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); white-space: nowrap; vertical-align: middle; }
-.badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
-.badge.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
-.badge.err { background: var(--err-soft); color: var(--err); border-color: transparent; }
-.badge.info { background: var(--info-soft); color: var(--info); border-color: transparent; }
-.badge.brand { background: var(--accent-soft); color: var(--accent-strong); border-color: transparent; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 1.6; background: var(--surface-3); color: var(--muted); white-space: nowrap; vertical-align: middle; }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.err { background: var(--err-soft); color: var(--err); }
+.badge.info { background: var(--info-soft); color: var(--info); }
+.badge.brand { background: var(--accent-soft); color: var(--accent-strong); }
 .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
-.chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 2px 10px; font-size: 12px; cursor: pointer; color: var(--text); font-family: inherit; }
+.chip { border: 1px solid var(--border-strong); background: var(--surface); border-radius: 999px; padding: 3px 11px; font-size: 12px; cursor: pointer; color: var(--text); font-family: inherit; transition: border-color .12s, color .12s, background .12s; }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .chip.static { cursor: default; }
-.chip.static:hover { border-color: var(--border); color: var(--text); }
-.alert { border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
-.alert.error { background: var(--err-soft); color: var(--err); }
-.alert.warn { background: var(--warn-soft); color: var(--warn); }
-.alert.info { background: var(--info-soft); color: var(--info); }
-.empty { color: var(--muted); padding: 22px; text-align: center; font-size: 13px; }
+.chip.static:hover { border-color: var(--border-strong); color: var(--text); }
+.chip.clear { color: var(--muted); border-style: dashed; }
+.chip.clear:hover { color: var(--err); border-color: var(--err); }
+.alert { border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 14px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; border: 1px solid transparent; }
+.alert.error { background: var(--err-soft); color: var(--err); border-color: color-mix(in srgb, var(--err) 22%, transparent); }
+.alert.warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 22%, transparent); }
+.alert.info { background: var(--info-soft); color: var(--info); border-color: color-mix(in srgb, var(--info) 22%, transparent); }
+.alert a { color: inherit; text-decoration: underline; }
+.empty { color: var(--muted); padding: 28px; text-align: center; font-size: 13px; }
+h3 .count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 10px; font-size: 12px; text-align: center; color: var(--surface); background: var(--muted); vertical-align: middle; }
+h3 .count.err { background: var(--err); }
+h3 .count.warn { background: var(--warn); }
 
 /* ---------- Tables ---------- */
-.table-wrap { overflow: auto; max-height: 560px; border: 1px solid var(--border); border-radius: 6px; }
+.table-wrap { overflow: auto; max-height: 560px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
 table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.data th { text-align: left; font-weight: 700; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; padding: 8px 10px; border-bottom: 2px solid var(--border); position: sticky; top: 0; background: var(--surface); white-space: nowrap; z-index: 1; }
-table.data td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.data th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 9px 12px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface-2); white-space: nowrap; z-index: 1; }
+table.data td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 table.data tr:last-child td { border-bottom: 0; }
-table.data tbody tr:hover td { background: var(--surface-2); }
+table.data tbody tr { transition: background .1s; }
+table.data tbody tr:hover td { background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
 table.data tr.clickable { cursor: pointer; }
-table.data td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data td.num { text-align: right; }
+table.log td { vertical-align: top; }
 table.log td.msg { white-space: pre-wrap; font-family: var(--mono); font-size: 12px; }
 table.log tr.t2 td { background: var(--warn-soft); }
 table.log tr.t3 td { background: var(--err-soft); }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--text); }
+th.sorted { color: var(--heading); }
+th.sorted::after { content: " ▾"; }
+th.sorted.asc::after { content: " ▴"; }
 .edit-table td { padding: 4px 6px; }
 .edit-table input { width: 100%; padding: 5px 8px; border-color: transparent; background: transparent; }
-.edit-table input:hover:not(:disabled) { border-color: var(--border); }
+.edit-table input:hover:not(:disabled) { border-color: var(--border-strong); }
 .edit-table input:focus { background: var(--surface); }
 
 /* ---------- Tabs ---------- */
-.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: -4px 0 14px; overflow-x: auto; }
-.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 12px; font: inherit; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: -4px 0 16px; overflow-x: auto; }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 9px 12px; font: inherit; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
 .tabs button:hover { color: var(--text); }
-.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
-.tabs .count { font-size: 11px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 0 6px; margin-left: 4px; }
+.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs .count { font-size: 11px; background: var(--surface-3); border-radius: 999px; padding: 0 6px; margin-left: 4px; }
 
-/* ---------- Host ---------- */
-.host-title { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-.host-title h2 { margin: 0; font-size: 20px; font-family: var(--mono); letter-spacing: .02em; }
-.compliance { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-.ring { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; flex: none; background: conic-gradient(var(--ring) calc(var(--p) * 1%), var(--border) 0); }
-.ring > div { width: 86px; height: 86px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 21px; font-weight: 700; }
-.stat-list { display: grid; gap: 6px; font-size: 13px; }
-.stat-list b { display: inline-block; min-width: 34px; font-variant-numeric: tabular-nums; }
-.bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; display: flex; min-width: 90px; }
+/* ---------- Progress, bars, loading ---------- */
+.bar { height: 8px; background: var(--surface-3); border-radius: 99px; overflow: hidden; display: flex; min-width: 90px; }
 .bar i { display: block; height: 100%; }
 .bar .s { background: var(--ok); } .bar .p { background: var(--info); } .bar .e { background: var(--err); } .bar .u { background: var(--unknown); }
 .progress { display: flex; align-items: center; gap: 8px; }
-pre.messages { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; max-height: 320px; overflow: auto; margin: 12px 0 0; }
+pre.messages { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; max-height: 320px; overflow: auto; margin: 12px 0 0; }
+pre.code { font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; max-height: 340px; overflow: auto; white-space: pre; margin: 8px 0; tab-size: 4; }
+.loading { display: flex; align-items: center; gap: 10px; color: var(--muted); padding: 18px 4px; font-size: 13px; }
+.spin { width: 15px; height: 15px; border: 2px solid var(--surface-3); border-top-color: var(--accent); border-radius: 50%; animation: spin 1.1s linear infinite; will-change: transform; flex: none; display: inline-block; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- Options / About ---------- */
+/* ---------- Dialogs, toasts, tooltips ---------- */
+.modal { position: fixed; inset: 0; background: var(--overlay); display: grid; place-items: center; z-index: 50; padding: 16px; backdrop-filter: blur(2px); }
+.dialog { width: min(580px, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg); max-height: 92vh; display: flex; flex-direction: column; animation: pop .16s var(--ease); }
+.dialog.wide { width: min(980px, 100%); }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.99); } }
+.dialog header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px 12px; }
+.dialog header h3 { margin: 0; font-size: 17px; font-weight: 650; }
+.dialog-body { padding: 0 20px 10px; overflow: auto; }
+.dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); background: var(--surface-2); border-radius: 0 0 14px 14px; }
+#toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 60; }
+.toast { background: var(--heading); color: var(--surface); padding: 10px 16px; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); font-size: 13px; max-width: 380px; transition: opacity .4s; }
+.toast.ok { background: var(--ok); color: #fff; } .toast.err { background: var(--err); color: #fff; }
+.toast.out { opacity: 0; }
+#tip { position: fixed; z-index: 70; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); padding: 8px 10px; font-size: 12px; min-width: 150px; max-width: 360px; }
+#tip > b { display: block; margin-bottom: 4px; }
+#tip .tip-list { margin: 2px 0 6px; padding-left: 18px; }
+#tip .tip-list li { margin: 2px 0; }
+.tip-row { display: flex; align-items: center; gap: 8px; }
+.tip-row span { flex: 1; color: var(--muted); }
+.rm-info { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border-strong); color: var(--muted); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: help; vertical-align: middle; margin-left: 6px; background: var(--surface); }
+.rm-info:hover { color: var(--accent); border-color: var(--accent); }
+details > summary { cursor: pointer; }
+details.cmd-preview { margin: 4px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; background: var(--surface-2); }
+details.cmd-preview > summary { font-weight: 600; font-size: 13px; color: var(--accent); }
+details.cmd-preview[open] > summary { margin-bottom: 8px; }
+.support-bar { margin: -2px 0 12px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
+
+/* ---------- Host troubleshooting ---------- */
+.host-title { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.host-title h2 { margin: 0; font-size: 20px; font-family: var(--mono); letter-spacing: .01em; }
+.compliance { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.ring { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; flex: none; background: conic-gradient(var(--ring) calc(var(--p) * 1%), var(--surface-3) 0); }
+.ring > div { width: 88px; height: 88px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 21px; font-weight: 650; }
+.stat-list { display: grid; gap: 6px; font-size: 13px; }
+.stat-list b { display: inline-block; min-width: 34px; }
+.code-chip { font-family: var(--mono); font-size: 12px; padding: 1px 7px; border-radius: var(--radius-xs); border: 1px solid color-mix(in srgb, var(--err) 55%, transparent); background: var(--err-soft); color: var(--err); cursor: pointer; line-height: 1.5; }
+.code-chip:hover { background: var(--err); color: #fff; }
+.chip .code-chip { margin-left: 2px; }
+.fix-list { padding-left: 20px; margin: 0; }
+.fix-list li { margin: 0 0 10px; }
+.fix-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.fix-btns:empty { display: none; }
+.fix-cmd { margin-top: 14px; }
+.fix-cmd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fix-cmd p { margin: 4px 0; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px 18px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; padding: 6px 0; }
+.check .ci { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; background: var(--ok); margin-top: 1px; }
+.check.warn .ci { background: var(--warn); }
+.check.err .ci { background: var(--err); }
+.check.info .ci { background: var(--muted); font-style: italic; font-family: Georgia, serif; }
+.check .fix { margin-top: 4px; color: var(--text); }
+.check .fix .btn { margin-left: 6px; }
+.fix-cmds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+#hcDetails > summary { list-style: none; display: flex; align-items: center; gap: 8px; }
+#hcDetails > summary::-webkit-details-marker { display: none; }
+#hcDetails > summary::before { content: '▸'; color: var(--muted); font-size: 14px; transition: transform .15s; }
+#hcDetails[open] > summary::before { transform: rotate(90deg); }
+#hcDetails > summary h3 { margin: 0; }
+#hcDetails[open] > summary { margin-bottom: 12px; }
+
+/* ---------- Options and About ---------- */
 .check-list { display: grid; gap: 0; }
 .check-row { display: grid; grid-template-columns: 26px 220px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--border); font-size: 13px; align-items: start; }
 .check-row:last-child { border-bottom: 0; }
@@ -237,36 +356,15 @@ pre.messages { background: var(--surface-2); border: 1px solid var(--border); bo
 .changelog h4:first-child { margin-top: 0; }
 .changelog ul { margin: 4px 0 0; padding-left: 20px; }
 .changelog li { margin: 2px 0; }
-.version-tag { font-family: var(--mono); background: var(--accent-soft); color: var(--accent-strong); padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-
-/* ---------- Help (rendered user guide) ---------- */
-.guide { max-width: 860px; font-size: 14.5px; line-height: 1.65; }
-.guide h1 { font-size: 24px; margin: 0 0 8px; }
-.guide h2 { font-size: 19px; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent-soft); }
-.guide h3 { font-size: 16px; margin: 20px 0 6px; }
-.guide p, .guide ul, .guide ol { margin: 8px 0; }
-.guide li { margin: 3px 0; }
-.guide blockquote { margin: 12px 0; padding: 10px 14px; background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; }
-.guide blockquote p { margin: 0; }
-.guide table { border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
-.guide th, .guide td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
-.guide th { background: var(--surface-2); }
-.guide-toc { position: sticky; top: 16px; font-size: 13px; }
-.guide-toc a { display: block; padding: 3px 0; color: var(--text); }
-.guide-toc a:hover { color: var(--accent); }
-.guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: start; }
-
-/* ---------- About (Options) ---------- */
-details.about > summary { cursor: pointer; font-weight: 700; color: var(--heading); list-style: none; display: flex; align-items: center; gap: 8px; }
+.version-tag { font-family: var(--mono); background: var(--accent-soft); color: var(--accent-strong); padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+details.about > summary { font-weight: 650; color: var(--heading); list-style: none; display: flex; align-items: center; gap: 8px; }
 details.about > summary::-webkit-details-marker { display: none; }
 details.about > summary::before { content: "▸"; color: var(--muted); }
 details.about[open] > summary::before { content: "▾"; }
 details.about[open] > summary { margin-bottom: 12px; }
 .credits { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
-
-/* ---------- Connection accounts and break-glass (Options) ---------- */
-.conn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
-.conn-card { border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+.conn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.conn-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface-2); }
 .conn-card > b { font-size: 14px; }
 .conn-card > .hint { margin: 2px 0 8px; display: block; }
 .conn-status { font-size: 13px; margin-bottom: 8px; }
@@ -275,40 +373,51 @@ details.about[open] > summary { margin-bottom: 12px; }
 .conn-card .row { display: flex; gap: 6px; } .conn-card .row input { flex: 1; min-width: 0; }
 .conn-result:not(:empty) { margin-top: 10px; }
 .conn-result .check-row { grid-template-columns: 26px 170px 1fr; }
-.banner.bg-banner { background: var(--err-soft); color: var(--err); }
-.chip.clear { color: var(--muted); border-style: dashed; }
-.chip.clear:hover { color: var(--err); border-color: var(--err); }
-
-/* ---------- Active Directory helper (Options) ---------- */
-.how-to { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 0 0 14px; font-size: 13px; }
+.how-to { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin: 0 0 14px; font-size: 13px; }
 .how-to ol { margin: 6px 0 0; padding-left: 20px; } .how-to li { margin: 4px 0; }
 .ad-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 6px; }
-.ad-tools .tool { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
+.ad-tools .tool { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
 .ad-tools .tool > b { display: block; font-size: 13px; margin-bottom: 6px; }
 .ad-tools .row { display: flex; gap: 6px; }
 .ad-tools .row input { flex: 1; min-width: 0; }
 #adResult:not(:empty) { margin-top: 14px; }
+.opt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+.opt-col { min-width: 0; }
+.opt-col-head { font-size: 16px; font-weight: 650; margin: 22px 2px 12px; display: flex; align-items: baseline; gap: 6px; }
+.opt-col-head .hint { font-size: 12.5px; font-weight: 400; }
+.opt-col .conn-grid { grid-template-columns: 1fr; }
+.diag-text { width: 100%; min-height: 360px; margin: 12px 0 8px; font-family: var(--mono); font-size: 12px; line-height: 1.45; white-space: pre; background: var(--surface-2); }
 
-/* ---------- Reporting ---------- */
+/* ---------- Help (rendered user guide) ---------- */
+.guide { max-width: 860px; font-size: 14.5px; line-height: 1.65; }
+.guide h1 { font-size: 24px; margin: 0 0 8px; }
+.guide h2 { font-size: 19px; margin: 32px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.guide h3 { font-size: 16px; margin: 22px 0 6px; }
+.guide p, .guide ul, .guide ol { margin: 8px 0; }
+.guide li { margin: 3px 0; }
+.guide blockquote { margin: 12px 0; padding: 10px 14px; background: var(--accent-soft); border-radius: var(--radius-sm); }
+.guide blockquote p { margin: 0; }
+.guide table { border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+.guide th, .guide td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+.guide th { background: var(--surface-2); }
+.guide-toc { position: sticky; top: 16px; font-size: 13px; }
+.guide-toc a { display: block; padding: 3px 0; color: var(--muted); }
+.guide-toc a:hover { color: var(--accent); text-decoration: none; }
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: start; }
+
+/* ---------- Charts and reporting ---------- */
 .rep-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
-.rep-bar label { font-size: 12px; color: var(--muted); font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+.rep-bar label { font-size: 12px; color: var(--muted); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
 .rep-bar select { max-width: 340px; }
-select.compact { font-size: 12.5px; padding: 3px 6px; font-weight: 400; }
 .rep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .rep-grid > .panel { margin: 0; }
 .rep-grid > .full { grid-column: 1 / -1; }
-.panel > h3 .tools { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; font-weight: 400; }
 .w-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 12px; }
-.kpi { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; background: var(--surface-2); }
-.kpi .label { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
-.kpi .value { font-size: 24px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; color: var(--heading); }
-.kpi .sub { color: var(--muted); font-size: 12px; }
-.delta { font-weight: 700; font-size: 12px; white-space: nowrap; }
+.delta { font-weight: 600; font-size: 12px; white-space: nowrap; }
 .delta.good { color: var(--ok); } .delta.bad { color: var(--err); } .delta.flat { color: var(--muted); }
 svg.chart { display: block; overflow: visible; }
 svg.chart text { fill: var(--muted); font-size: 11px; font-family: inherit; }
-svg.chart text.lbl { fill: var(--text); font-weight: 700; }
+svg.chart text.lbl { fill: var(--text); font-weight: 600; }
 svg.chart .gl { stroke: var(--border); stroke-width: 1; }
 svg.chart .target { stroke: var(--text); stroke-width: 1; stroke-dasharray: 4 4; opacity: .55; }
 svg.chart .mk { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
@@ -320,323 +429,170 @@ svg.chart .band.click { cursor: pointer; }
 .legend i, .tip-row i, .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
 .legend i.line { height: 3px; width: 14px; border-radius: 2px; }
 .legend i.dash { height: 0; width: 14px; border-top: 2px dashed; border-radius: 0; background: none !important; }
-#tip { position: fixed; z-index: 70; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .16); padding: 8px 10px; font-size: 12px; min-width: 150px; max-width: 320px; }
-#tip > b { display: block; margin-bottom: 4px; }
-.tip-row { display: flex; align-items: center; gap: 8px; }
-.tip-row span { flex: 1; color: var(--muted); }
-.tip-row b { font-variant-numeric: tabular-nums; }
 .donut-wrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
 .status-list { display: grid; gap: 8px; font-size: 13px; min-width: 200px; flex: 1; }
 .status-list > div { display: flex; align-items: center; gap: 8px; }
 .status-list > div > span:nth-child(2) { flex: 1; }
-.status-list b { font-variant-numeric: tabular-nums; }
 .hbars { display: grid; gap: 9px; }
 .hbar { display: grid; grid-template-columns: minmax(0, 1fr) 70px; gap: 3px 12px; align-items: center; font-size: 12.5px; }
 .hbar .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hbar .n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-.hbar .track { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.hbar .n { text-align: right; font-weight: 600; }
+.hbar .track { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
 .hbar .track i { display: block; height: 100%; border-radius: 99px; background: var(--c1); }
 .spark { display: block; }
 .cycle-strip { display: flex; gap: 6px; flex-wrap: wrap; }
 .cyc { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px 2px 8px; font-size: 12px; background: var(--surface); }
 .st-dots { display: flex; gap: 4px; }
 .st-dots i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-th.sortable { cursor: pointer; user-select: none; }
-th.sortable:hover { color: var(--text); }
-th.sorted::after { content: " ▾"; }
-th.sorted.asc::after { content: " ▴"; }
 .widget-list { display: grid; gap: 6px; margin: 12px 0; }
-.widget-list > div { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.widget-list > div { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 10px; }
 .widget-list label { flex: 1; }
 .summary-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 
-/* ---------- Loading ---------- */
-.loading { display: flex; align-items: center; gap: 10px; color: var(--muted); padding: 18px 4px; font-size: 13px; }
-.spin { width: 15px; height: 15px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 1.1s linear infinite; will-change: transform; flex: none; display: inline-block; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ---------- Modal & toasts ---------- */
-.modal { position: fixed; inset: 0; background: rgba(20, 8, 24, .55); display: grid; place-items: center; z-index: 50; padding: 16px; }
-.dialog { width: min(580px, 100%); background: var(--surface); border-radius: 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); max-height: 92vh; display: flex; flex-direction: column; border-top: 4px solid var(--accent); }
-.dialog header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-.dialog header h3 { margin: 0; font-size: 16px; }
-.dialog-body { padding: 4px 18px 8px; overflow: auto; }
-.dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--border); }
-#toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 60; }
-.toast { background: var(--heading); color: var(--surface); padding: 10px 14px; border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); font-size: 13px; max-width: 380px; transition: opacity .4s; }
-.toast.ok { background: var(--ok); color: #fff; } .toast.err { background: var(--err); color: #fff; }
-.toast.out { opacity: 0; }
-
-@media (max-width: 1100px) { .guide-layout { grid-template-columns: 1fr; } .guide-toc { display: none; } }
-@media (max-width: 900px) {
-  .app { grid-template-columns: 1fr; background: none; }
-  .sidebar { position: sticky; z-index: 5; height: auto; flex-direction: row; align-items: center; overflow-x: auto; padding: 8px 10px; gap: 6px; border-right: 0; border-bottom: 1px solid var(--border); }
-  .brand { padding: 0 6px 0 0; border: 0; margin: 0; } .brand .logo-img { width: 90px; margin: 0; } .brand .brand-text, .brand .logo-text, #nav .nav-sep, #nav .nav-head { display: none; }
-  .user { margin: 0 0 0 auto; padding: 0 0 0 6px; border: 0; position: sticky; right: 0; background: var(--sidebar); } .user-btn { padding: 4px; } .user-btn .who, .user-btn .caret { display: none; }
-  .rep-grid { grid-template-columns: 1fr; }
-  #nav { display: flex; gap: 2px; } #nav a { white-space: nowrap; margin: 0; border-left: 0; } #nav a span { font-size: 13px; }
-  .grid2 { grid-template-columns: 1fr; }
-  main { padding: 16px; }
-  .site-footer { padding: 12px 16px; }
-  .filter { min-width: 0; width: 100%; margin-left: 0; }
-  .check-row { grid-template-columns: 26px 1fr; } .check-row > :last-child { grid-column: 2; }
-}
-
-/* ---------- Overview: compliance by ring ---------- */
-.ring-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.ring-tile { display: block; color: inherit; text-decoration: none; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--surface-2); transition: border-color .15s, box-shadow .15s; }
-.ring-tile:hover { text-decoration: none; border-color: var(--accent); box-shadow: var(--shadow); }
-.ring-tile.total { background: var(--accent-soft); border-color: transparent; }
-.rt-pick { position: relative; margin: 6px 0 2px; font-size: 12px; font-weight: 400; }
-.rt-pick > summary { list-style: none; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; padding: 3px 24px 3px 8px; background: var(--surface); position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rt-pick > summary::-webkit-details-marker { display: none; }
-.rt-pick > summary::after { content: '▾'; position: absolute; right: 8px; top: 3px; color: var(--muted); }
-.rt-pick-list { position: absolute; z-index: 20; left: 0; right: 0; margin-top: 4px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); display: grid; gap: 4px; }
-.rt-pick-foot { display: flex; justify-content: space-between; gap: 6px; margin-top: 6px; }
-.rt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; color: var(--heading); }
-.rt-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 8px; }
-.rt-value { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1.1; }
-.rt-bar { height: 8px; margin-bottom: 8px; }
-.rt-sub { font-size: 12.5px; }
-.rt-counts { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-/* ---------- Support information ---------- */
-.diag-text { width: 100%; min-height: 360px; margin: 12px 0 8px; font-family: var(--mono); font-size: 12px; line-height: 1.45; white-space: pre; background: var(--surface-2); }
-
-/* ==========================================================================
-   Polish (3.4) - one consistent layer over the rules above: spacing, type
-   scale, quieter surfaces, consistent controls and focus states.
-   ========================================================================== */
-:root { --radius: 10px; --shadow: 0 1px 2px rgba(16, 24, 40, .05); --shadow-hover: 0 4px 14px rgba(16, 24, 40, .08); --ring: 0 0 0 3px var(--accent-soft); }
-body { font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-h1, h2, h3, h4 { letter-spacing: -.01em; }
-
-/* Layout: comfortable reading width on very wide screens */
-main { padding: 28px 36px 48px; }
-#content { max-width: 1480px; margin: 0 auto; }
-.banner { max-width: 1480px; margin: 0 auto 16px; font-weight: 600; font-size: 12.5px; padding: 7px 14px; border-radius: 8px; }
-
-/* Page header */
-.page-head { margin-bottom: 22px; align-items: flex-end; }
-.page-head h1 { font-size: 23px; font-weight: 700; line-height: 1.2; }
-.page-head p { margin-top: 4px; font-size: 13.5px; max-width: 780px; }
-
-/* Sidebar */
-.sidebar { padding: 18px 14px; }
-.brand { padding: 2px 6px 16px; margin-bottom: 12px; }
-.brand strong { font-size: 14.5px; }
-#nav a { padding: 8px 10px; font-size: 13.5px; border-radius: 7px; border-left: 0; margin-bottom: 1px; transition: background .12s, color .12s; }
-#nav a.active { font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
-#nav svg { width: 17px; height: 17px; opacity: .7; }
-#nav a.active svg { opacity: 1; }
-
-/* Surfaces */
-.panel { border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
-.panel > h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
-.panel > p.lead { font-size: 13px; line-height: 1.55; max-width: 900px; }
-.grid2 { gap: 18px; margin-bottom: 18px; }
-.cards { gap: 14px; margin-bottom: 18px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-.card { border-top-width: 1px; border-top-color: var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); opacity: .85; }
-.card .label { font-size: 11px; letter-spacing: .06em; font-weight: 700; }
-.card .value { font-size: 17px; margin: 6px 0 2px; }
-.kv { gap: 14px 24px; }
-.kv > div > span:not(.badge) { font-size: 11px; letter-spacing: .05em; margin-bottom: 2px; }
-.rep-grid { gap: 18px; }
-.kpi { border-radius: 8px; padding: 12px 14px; }
-.ring-tile { border-radius: var(--radius); }
-
-/* Controls */
-.btn { min-height: 34px; padding: 6px 14px; border-radius: 7px; font-weight: 600; transition: background .12s, border-color .12s, box-shadow .12s, color .12s; }
-.btn.primary { box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
-.btn.small { min-height: 28px; padding: 3px 10px; border-radius: 6px; }
-.btn:focus-visible, .chip:focus-visible, .icon-btn:focus-visible, .user-btn:focus-visible, .tabs button:focus-visible, .segmented button:focus-visible { outline: none; box-shadow: var(--ring); border-color: var(--accent); }
-input, select, textarea { min-height: 34px; border-radius: 7px; transition: border-color .12s, box-shadow .12s; }
-input[type=checkbox], input[type=radio] { min-height: 0; }
-input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
-input::placeholder, textarea::placeholder { color: var(--muted); opacity: .75; }
-select.compact { min-height: 28px; }
-.search input { min-height: 42px; }
-.segmented { border-radius: 7px; }
-.chip { padding: 3px 11px; transition: border-color .12s, color .12s; }
-
-/* Tables */
-.table-wrap { border-radius: 8px; }
-table.data th { background: var(--surface-2); font-size: 11px; letter-spacing: .06em; padding: 9px 12px; border-bottom: 1px solid var(--border); }
-table.data td { padding: 9px 12px; vertical-align: middle; }
-table.data tbody tr { transition: background .1s; }
-table.data td.num, table.data td .mono { font-variant-numeric: tabular-nums; }
-table.log td { vertical-align: top; }
-
-/* Status */
-.badge { font-weight: 600; padding: 2px 9px; letter-spacing: .01em; }
-.alert { border-radius: 8px; border-left: 3px solid currentColor; padding: 10px 14px; line-height: 1.5; }
-.tabs { margin-bottom: 16px; }
-.tabs button { font-weight: 600; padding: 9px 14px; }
-.empty { padding: 26px; }
-.dialog { border-radius: 12px; box-shadow: 0 24px 64px rgba(0, 0, 0, .28); }
-.dialog header { padding: 16px 20px; }
-.dialog-body { padding: 6px 20px 10px; }
-.dialog footer { padding: 12px 20px; }
-.toast { border-radius: 8px; padding: 11px 16px; }
-
-/* Thin, quiet scrollbars */
-* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
-::-webkit-scrollbar-track { background: transparent; }
-
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01ms !important; } }
-@media (max-width: 900px) {
-  main { padding: 16px; }
-  .page-head { align-items: flex-start; }
-  .page-head h1 { font-size: 20px; }
-}
-
-/* ---------- 3.5: command preview, wide dialogs, support bar ---------- */
-.dialog.wide { width: min(980px, 100%); }
-details.cmd-preview { margin: 4px 0 12px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; background: var(--surface-2); }
-details.cmd-preview > summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--accent); }
-details.cmd-preview[open] > summary { margin-bottom: 8px; }
-pre.code { font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; max-height: 340px; overflow: auto; white-space: pre; margin: 8px 0; tab-size: 4; }
-.support-bar { margin: -2px 0 12px; padding: 8px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
-
-/* v3.6.0 */
-.panel.inset { background: var(--surface-2); box-shadow: none; padding: 12px 14px; margin: 0 0 12px; }
-#nav .nav-head { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 4px 10px 6px; }
-/* Overview: compact Run now / Dry run box in the page header */
-.run-mini { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 12px; min-width: 230px; }
-.run-mini .rm-head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--heading); }
-.rm-info { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: help; vertical-align: middle; margin-left: 6px; }
-.run-mini .rm-head .rm-info { margin-left: auto; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: help; }
+/* ---------- Overview ---------- */
+.ov-head-actions { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.run-mini { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 12px; min-width: 240px; }
+.run-mini .rm-head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--heading); }
+.run-mini .rm-head .rm-info { margin-left: auto; }
 .run-mini .rm-btns { display: flex; gap: 6px; }
 .run-mini .rm-btns .btn { flex: 1; }
 .run-mini .rm-note { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-.run-mini .rm-note.warn { color: var(--warn, #9a6700); }
+.run-mini .rm-note.warn { color: var(--warn); }
 .run-mini .spin { width: 12px; height: 12px; }
-
-/* Host troubleshooting: update errors and health checks */
-.code-chip { font-family: var(--mono); font-size: 12px; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--err); background: transparent; color: var(--err); cursor: pointer; line-height: 1.5; }
-.code-chip:hover { background: var(--err); color: var(--surface); }
-.chip .code-chip { margin-left: 2px; }
-h3 .count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 10px; font-size: 12px; text-align: center; color: var(--surface); background: var(--muted); vertical-align: middle; }
-h3 .count.err { background: var(--err); }
-h3 .count.warn { background: var(--warn); }
-.ok-line { color: var(--ok); font-weight: 500; }
-#tip .tip-list { margin: 2px 0 6px; padding-left: 18px; }
-#tip .tip-list li { margin: 2px 0; }
-#tip { max-width: 360px; }
-.fix-list { padding-left: 20px; margin: 0; }
-.fix-list li { margin: 0 0 10px; }
-.fix-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
-.fix-btns:empty { display: none; }
-.fix-cmd { margin-top: 14px; }
-.fix-cmd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.fix-cmd p { margin: 4px 0; }
-.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px 18px; }
-.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; padding: 6px 0; }
-.check .ci { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--surface); background: var(--ok); margin-top: 1px; }
-.check.warn .ci { background: var(--warn); }
-.check.err .ci { background: var(--err); }
-.check.info .ci { background: var(--muted); font-style: italic; font-family: Georgia, serif; }
-.check .fix { margin-top: 4px; color: var(--text); }
-.check .fix .btn { margin-left: 6px; }
-.fix-cmds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
-#hcDetails > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
-#hcDetails > summary::-webkit-details-marker { display: none; }
-#hcDetails > summary::before { content: '▸'; color: var(--muted); font-size: 14px; transition: transform .15s; }
-#hcDetails[open] > summary::before { transform: rotate(90deg); }
-#hcDetails > summary h3 { margin: 0; }
-#hcDetails[open] > summary { margin-bottom: 12px; }
-
-/* Windows security compliance (Overview) */
-.sec-grid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.4fr); gap: 14px; align-items: start; }
+.ring-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ring-tile { display: block; color: inherit; text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface-2); transition: border-color .15s, box-shadow .15s; }
+.ring-tile:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: var(--shadow-hover); }
+.ring-tile.total { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 18%, transparent); }
+.rt-pick { position: relative; margin: 6px 0 2px; font-size: 12px; font-weight: 400; }
+.rt-pick > summary { list-style: none; border: 1px solid var(--border-strong); border-radius: var(--radius-xs); padding: 3px 24px 3px 8px; background: var(--surface); position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-pick > summary::-webkit-details-marker { display: none; }
+.rt-pick > summary::after { content: '▾'; position: absolute; right: 8px; top: 3px; color: var(--muted); }
+.rt-pick-list { position: absolute; z-index: 20; left: 0; right: 0; margin-top: 4px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); display: grid; gap: 4px; }
+.rt-pick-foot { display: flex; justify-content: space-between; gap: 6px; margin-top: 6px; }
+.rt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; color: var(--heading); }
+.rt-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 8px; }
+.rt-value { font-size: 30px; font-weight: 650; letter-spacing: -.02em; color: var(--heading); line-height: 1.1; }
+.rt-bar { height: 8px; margin-bottom: 8px; }
+.rt-sub { font-size: 12.5px; }
+.rt-counts { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.sec-grid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.4fr); gap: 12px; align-items: start; }
+.sec-grid > * { min-width: 0; }
 .sec-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.sec-fact { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface-2); display: flex; flex-direction: column; gap: 2px; }
-.sec-fact .v { font-size: 20px; font-weight: 700; color: var(--heading); }
+.sec-fact { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface-2); display: flex; flex-direction: column; gap: 2px; }
+.sec-fact .v { font-size: 20px; font-weight: 650; color: var(--heading); }
 .sec-fact .l { font-size: 12px; color: var(--muted); line-height: 1.35; }
 .sec-fact.warn .v { color: var(--warn); }
 .sec-fact.bad .v { color: var(--err); }
-.sec-grid > * { min-width: 0; }
 .sec-os { overflow-x: auto; grid-column: 1 / -1; }
 .sec-os table { width: 100%; }
-@media (max-width: 800px) { .sec-grid { grid-template-columns: 1fr; } }
-
-/* Overview: Customise layout */
-.ov-head-actions { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.noring-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .ov-cust { list-style: none; margin: 10px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.ov-cust li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; background: var(--surface); }
+.ov-cust li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; background: var(--surface); }
 .ov-cust label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; min-width: 0; }
 .ov-cust label input { margin-top: 3px; }
 .ov-cust label span { display: flex; flex-direction: column; }
 .ov-cust small { color: var(--muted); }
 .ov-cust .oc-move { display: flex; gap: 4px; flex-shrink: 0; }
 .ov-cust .icon-btn:disabled { opacity: .3; cursor: default; }
+.prod-pick > summary { border: 1px solid var(--border-strong); border-radius: var(--radius-xs); padding: 6px 10px; background: var(--surface); }
+.prod-pick.limited > summary { border-color: var(--accent); font-weight: 600; }
+.prod-pick-body { border: 1px solid var(--border); border-top: 0; border-radius: 0 0 var(--radius-xs) var(--radius-xs); padding: 8px 10px; }
+.prod-pick-body .toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.prod-pick-body .toolbar .filter { flex: 1 1 160px; }
+.prod-pick-list { display: grid; gap: 4px; max-height: 220px; overflow-y: auto; }
+.prod-pick-list label[hidden] { display: none; }
 
 /* Restart reminders: a rough preview of the Windows notification */
-.err-text { color: var(--err); }
-.toast-preview { display: flex; flex-direction: column; gap: 4px; max-width: 380px; margin: 10px 0 14px; padding: 12px 14px; border-radius: 6px;
+.toast-preview { display: flex; flex-direction: column; gap: 4px; max-width: 380px; margin: 10px 0 14px; padding: 12px 14px; border-radius: 8px;
   background: #2b2b2b; color: #f3f3f3; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; }
 .toast-preview small { color: #bdbdbd; font-size: 11.5px; }
 .toast-preview b { font-size: 14px; }
 .toast-preview div { display: flex; gap: 8px; margin-top: 8px; }
 .toast-preview i { flex: 1; font-style: normal; text-align: center; padding: 6px; border-radius: 4px; background: #3d3d3d; }
 
-/* Overview: desktops not in a patching ring */
-.noring-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
-.panel.alert-panel { border-left: 4px solid var(--warn); }
-.ok-text { color: var(--ok); margin: 0; }
-/* Product picker on the Run now / Dry run dialog */
-.prod-pick > summary { cursor: pointer; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; background: var(--surface); }
-.prod-pick.limited > summary { border-color: var(--accent); font-weight: 600; }
-.prod-pick-body { border: 1px solid var(--border); border-top: 0; border-radius: 0 0 6px 6px; padding: 8px 10px; }
-.prod-pick-body .toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-.prod-pick-body .toolbar .filter { flex: 1 1 160px; }
-.prod-pick-list { display: grid; gap: 4px; max-height: 220px; overflow-y: auto; }
-.prod-pick-list label[hidden] { display: none; }
-/* Ivanti */
+/* ---------- Ivanti ---------- */
 .scroll-box { max-height: 220px; overflow: auto; margin: 8px 0; }
 #ivLookForm input { width: 190px; }
 .iv-bars { display: grid; gap: 10px; }
 .iv-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
 .iv-row > span { width: 130px; flex: none; }
-.iv-row > b { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+.iv-row > b { width: 48px; text-align: right; }
 
-/* Options: general settings on top, then SCCM and Ivanti side by side */
-.opt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; align-items: start; }
-.opt-col { min-width: 0; }
-.opt-col-head { font-size: 17px; margin: 18px 2px 10px; padding-bottom: 6px; border-bottom: 2px solid var(--accent, var(--border)); }
-.opt-col-head .hint { font-size: 12.5px; font-weight: 400; margin-left: 6px; }
-.opt-col .conn-grid { grid-template-columns: 1fr; }
-@media (max-width: 1150px) { .opt-cols { grid-template-columns: 1fr; } }
-
-/* Patch calendar */
-.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+/* ---------- Patch calendar ---------- */
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .cal-head { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; padding: 4px 0; }
-.cal-day { min-height: 96px; border: 1px solid var(--border); border-radius: 8px; padding: 4px; display: flex; flex-direction: column; gap: 3px; min-width: 0; background: var(--surface); }
+.cal-day { min-height: 100px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px; display: flex; flex-direction: column; gap: 3px; min-width: 0; background: var(--surface); }
 .cal-day.blank { border: 0; background: transparent; }
-.cal-day.today { border-color: var(--c1); box-shadow: inset 0 0 0 1px var(--c1); }
+.cal-day.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cal-day.today .cal-num { color: var(--accent); }
 .cal-num { font-size: 12px; font-weight: 600; }
 .cal-wd { display: none; }
-.cal-pt { font-size: 11px; font-weight: 500; color: var(--c1); }
-.cal-ev { display: block; width: 100%; text-align: left; font: inherit; font-size: 12px; line-height: 1.3; padding: 3px 5px; border-radius: 5px; border: 0; border-left: 3px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-pt { font-size: 11px; font-weight: 600; color: var(--c1); }
+.cal-ev { display: block; width: 100%; text-align: left; font: inherit; font-size: 12px; line-height: 1.3; padding: 3px 6px; border-radius: 5px; border: 0; box-shadow: inset 3px 0 0 var(--border-strong); background: var(--surface-2); color: var(--text); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-ev span { color: inherit; opacity: .8; font-weight: 600; }
 .cal-ev::before { font-weight: 700; margin-right: 3px; }
-.cal-ev.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); border-left-width: 5px; }
+.cal-ev.ok { background: var(--ok-soft); color: var(--ok); box-shadow: inset 3px 0 0 var(--ok); }
 .cal-ev.ok::before { content: '✓'; }
-.cal-ev.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); border-left-width: 5px; }
+.cal-ev.warn { background: var(--warn-soft); color: var(--warn); box-shadow: inset 3px 0 0 var(--warn); }
 .cal-ev.warn::before { content: '!'; }
-.cal-ev.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); border-left-width: 5px; }
+.cal-ev.err { background: var(--err-soft); color: var(--err); box-shadow: inset 3px 0 0 var(--err); }
 .cal-ev.err::before { content: '✕'; }
-.cal-ev.up, .cal-ev.old { background: var(--surface-2); color: var(--muted); border: 1px dashed var(--unknown); border-left: 5px solid var(--unknown); }
+.cal-ev.up, .cal-ev.old { background: var(--surface-2); color: var(--muted); box-shadow: inset 3px 0 0 var(--unknown), inset 0 0 0 1px var(--border); }
 .cal-ev.up::before { content: '◷'; }
-.cal-ev.sccm { background: var(--info-soft); color: var(--info); border: 1px solid var(--info); border-left-width: 5px; cursor: default; white-space: normal; }
-.cal-ev.sccmring { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); border-left-width: 5px; cursor: default; white-space: normal; }
+.cal-ev.sccm { background: var(--info-soft); color: var(--info); box-shadow: inset 3px 0 0 var(--info); cursor: default; white-space: normal; }
+.cal-ev.sccmring { background: var(--accent-soft); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); cursor: default; white-space: normal; }
 .cal-ev.sccmring b, .cal-ev.ok b, .cal-ev.warn b, .cal-ev.err b, .cal-ev.sccm b { color: inherit; }
-.cal-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.cal-ev:not(.sccm):not(.sccmring):hover { filter: brightness(.97); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .cal-legend .cal-ev { display: inline-block; width: auto; cursor: default; }
-tr.muted td { color: var(--muted); }
+
+/* ---------- The app's sign-in page ---------- */
+body.signin-open .app, body.signin-open #demoBanner { display: none !important; }
+.signin { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: radial-gradient(1200px 600px at 50% -10%, var(--accent-soft), var(--bg) 70%); }
+.signin-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px 30px 22px; box-shadow: var(--shadow-lg); }
+.signin-logo { display: block; max-width: 190px; height: auto; margin: 0 auto 16px; }
+.signin h1 { margin: 0; font-size: 21px; font-weight: 650; text-align: center; color: var(--heading); }
+.signin-sub { margin: 2px 0 18px; text-align: center; color: var(--muted); font-size: 13.5px; }
+.signin label { display: block; font-weight: 600; font-size: 13px; margin: 14px 0 5px; }
+.signin input { width: 100%; font: inherit; padding: 9px 12px; min-height: 40px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
+.signin input:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+.signin-hint { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+#loginButton { width: 100%; margin-top: 20px; font: inherit; font-weight: 600; padding: 10px; min-height: 42px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); cursor: pointer; }
+#loginButton:hover { background: var(--accent-strong); }
+#loginButton:focus-visible { outline: none; box-shadow: var(--ring); }
+#loginButton:disabled { opacity: .7; cursor: progress; }
+.signin-msg { margin-top: 14px; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 13.5px; background: var(--err-soft); color: var(--err); }
+.signin-msg.info { background: var(--info-soft); color: var(--info); }
+.signin-foot { margin: 16px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+
+/* ---------- Emergency patching ---------- */
+.ep-bar { height: 10px; background: var(--surface-3); border-radius: 99px; overflow: hidden; display: flex; min-width: 120px; }
+.ep-bar i { display: block; height: 100%; transition: width .4s var(--ease); }
+.ep-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.ep-cards { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.card.ep-card { font: inherit; color: inherit; text-align: left; cursor: pointer; background: var(--surface-2); box-shadow: none; border-top: 3px solid; transition: box-shadow .12s, background .12s; }
+.card.ep-card:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+.card.ep-card.active { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
+.card.ep-card .value { font-size: 24px; }
+
+/* ---------- Small screens and motion ---------- */
+@media (max-width: 1150px) { .opt-cols { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .guide-layout { grid-template-columns: 1fr; } .guide-toc { display: none; } }
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: sticky; z-index: 5; height: auto; flex-direction: row; align-items: center; overflow-x: auto; padding: 8px 10px; gap: 6px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .brand { padding: 0 6px 0 0; border: 0; margin: 0; } .brand .logo-img { width: 90px; margin: 0; } .brand .brand-text, .brand .logo-text, #nav .nav-sep, #nav .nav-head { display: none; }
+  .user { margin: 0 0 0 auto; padding: 0 0 0 6px; border: 0; position: sticky; right: 0; background: var(--sidebar); } .user-btn { padding: 4px; } .user-btn .who, .user-btn .caret { display: none; }
+  #nav { display: flex; gap: 2px; } #nav a { white-space: nowrap; margin: 0; } #nav a span { font-size: 13px; }
+  .rep-grid, .grid2 { grid-template-columns: 1fr; }
+  main { padding: 16px; }
+  .page-head { align-items: flex-start; }
+  .page-head h1 { font-size: 20px; }
+  .site-footer { padding: 12px 16px; }
+  .filter { min-width: 0; width: 100%; margin-left: 0; }
+  .check-row { grid-template-columns: 26px 1fr; } .check-row > :last-child { grid-column: 2; }
+}
+@media (max-width: 800px) { .sec-grid { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .cal-grid { grid-template-columns: 1fr; }
   .cal-head, .cal-day.blank, .cal-day.none { display: none; }
@@ -644,34 +600,7 @@ tr.muted td { color: var(--muted); }
   .cal-wd { display: inline; }
   .cal-ev { white-space: normal; }
 }
-
-/* The app's sign-in page */
-body.signin-open .app, body.signin-open #demoBanner { display: none !important; }
-.signin { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--bg); }
-.signin-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: 10px; padding: 28px 30px 22px; box-shadow: var(--shadow); }
-.signin-logo { display: block; max-width: 200px; height: auto; margin: 0 auto 14px; }
-.signin h1 { margin: 0; font-size: 21px; text-align: center; color: var(--heading); }
-.signin-sub { margin: 2px 0 18px; text-align: center; color: var(--muted); font-size: 13.5px; }
-.signin label { display: block; font-weight: 600; font-size: 13px; margin: 14px 0 5px; }
-.signin input { width: 100%; font: inherit; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
-.signin input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-.signin-hint { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
-#loginButton { width: 100%; margin-top: 20px; font: inherit; font-weight: 700; padding: 10px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
-#loginButton:hover { background: var(--accent-strong); }
-#loginButton:disabled { opacity: .7; cursor: progress; }
-.signin-msg { margin-top: 14px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; background: var(--err-soft); color: var(--err); }
-.signin-msg.info { background: var(--info-soft); color: var(--info); }
-.signin-foot { margin: 16px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
-
-/* Emergency patching */
-.ep-bar { height: 12px; background: var(--border); border-radius: 99px; overflow: hidden; display: flex; min-width: 120px; }
-.ep-bar i { display: block; height: 100%; transition: width .4s ease; }
-.ep-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-.ep-cards { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
-.card.ep-card { font: inherit; color: inherit; text-align: left; cursor: pointer; border-top-width: 3px; border-top-style: solid; }
-.card.ep-card:hover { box-shadow: 0 0 0 1px var(--accent); }
-.card.ep-card.active { outline: 2px solid var(--accent); outline-offset: -1px; background: var(--accent-soft); }
-.card.ep-card .value { font-size: 24px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01ms !important; } }
 
 </style>
 </head>
@@ -5444,7 +5373,7 @@ function closeUserMenu() {
 }
 
 /* ================================================================ Demo data */
-const VERSION_INFO = /*VERSION_JSON*/{"name":"Software Update Manager","version":"3.10.0","released":"2026-12-14","credits":{"app":"Tim Mahood (Cyber Team Manager)","deploymentScript":"Trevor Totten"},"history":[{"version":"3.10.0","date":"2026-12-14","changes":["Emergency patching (Troubleshooting > Emergency patching, operators only): push one update to a list of devices or a ConfigMgr device collection during an incident or for a new zero-day, with live progress for every device","Packages: upload a .msu, .cab, .msi, .msp or .exe (in 4 MB pieces, so large cumulative updates and dropped connections are fine) or add one already on a file share; signed files only by default; the SHA-256 is recorded and every device checks it before installing","Each device installs as SYSTEM through a one-off scheduled task started over WinRM: it copies the file from the package share as its computer account (or the server copies it over WinRM if it can't), checks free space, installs silently with no restart, and reports each step; exit codes are read as installed, restart needed, already installed or not needed","Batches: an optional pilot (5 by default) that pauses for a check, then 25 devices at a time; the deployment pauses by itself if 25% or more of a batch fails; Pause, Continue and Stop at any time; one emergency deployment at a time, up to 5,000 devices","Never-send (medical) devices are left out unless ticked, and are never restarted; the optional restart gives everyone else a 15-minute warning (shutdown /r /t 900)","Needs a reason and PATCH typed to confirm; everything goes in the audit log; Try again on the devices that failed, were offline or weren't reached; CSV export of every device","Options > Emergency patching: package share, batch and pilot size, pause threshold, install timeout, most devices and signed packages only (EmergencyPatching in config.psd1)"]},{"version":"3.9.2","date":"2026-11-13","changes":["Logs: switching to another log while one is still loading no longer shows the first log's entries under the new name (for example the deployment script log under 'Ivanti console')","Ivanti overview: when part of the snapshot fails, the warning says which part and why, instead of '[object Object]'","Logs: the Ivanti console activity log comes from the Ivanti snapshot (last 30 days), so it opens straight away; finished scans' and deployments' results are kept between snapshots","Ivanti snapshot: the background refresh only runs while someone has used the app in the last 30 minutes, so the console is left alone in the evenings and at weekends; the first page opened after that shows the last snapshot and starts a new one","Ivanti snapshot timings: each snapshot's total time and the time of each part are written to the troubleshooting log ('Ivanti snapshot finished in…') and kept in data\\ivanti\\runs.json (last 30); the i beside 'Read … ago' on the Ivanti overview shows the last run's breakdown and the ones before","Ivanti manual patching: deployments whose template name contains '(MP)' (Ivanti.ManualPatchMarker) only copy the patches, and the console leaves them in progress for good. The app now counts a server as finished once its files are copied ('Files copied'), shows those deployments as done on the Servers page, overview and logs, and stops following an app-started one once the files are copied","Sign out: in the menu under your name (bottom left). The browser forgets your sign-in and a You're signed out page offers Sign in again. Shown only when sign-in is on","Sign-in page: the app now has its own sign-in page (username, password, Sign in) instead of the browser's Windows sign-in box. Who can get in and what they can do is unchanged (AD groups, break-glass admin). The account is kept for that browser tab until it or the browser is closed, or Sign out. Fixed element IDs (username, password, loginButton, loginError) for password managers and CyberArk PSM. Options > Sign-in can switch back to the browser box (restart needed). The Excel / Power BI CSV feeds still use the standard sign-in box"]},{"version":"3.9.1","date":"2026-11-12","changes":["Ivanti: when the console can't be reached at all (certificate not trusted, name not found, port blocked) the connection test and Ivanti pages show the real reason instead of \"returned 0\"","Patch calendar shows straight away instead of waiting for the Ivanti overview; each group's patched count fills in when the overview is ready","Ivanti snapshot: the Ivanti pages (overview, Servers, Machine groups, Discovery, patch calendar) read a snapshot of the console taken in the background by a separate process, so they load straight away and never time out (408) on a big estate. A new snapshot is taken every few minutes when it's older than Ivanti.CacheMinutes, and on Refresh; the first one fills the pages in as each part is read. Servers' missing patches are read 8 at a time and each scan's machine list once. Host troubleshooting, scans and deployments still use the console directly","Host troubleshooting finds the device in the Ivanti snapshot instead of asking the console, so a desktop that isn't in Ivanti no longer waits on (or ties up the web server with) a slow console","Ivanti snapshot only reads the missing patches of servers scanned since the last snapshot (the rest are kept in data\\ivanti\\patches.json), and patch details (title, release date, CVEs) are kept once read (data\\ivanti\\patchmeta.json) and read several at a time, which also speeds up a server's page"]},{"version":"3.9.0","date":"2026-11-10","changes":["Ivanti Security Controls for server patching. New Ivanti overview dashboard (fully patched %, missing and critical patches, severity, trend, scan age, most common missing patches, worst servers, machine groups, operating systems and recent deployments). New Servers (Ivanti) page: every machine in the console with missing patches, last scan and OS end of life, with filters, a CSV export and the last 30 days of deployments and scans (open one to see each patch's result and error code)","Host troubleshooting shows a server (no ConfigMgr client, known to Ivanti) with Ivanti content only: details, checks (scan age, missing and critical patches, OS support, restart pending, last deployment result), missing and installed patches, its Ivanti deployment history with error codes, and (for operators) Scan now and Deploy. Desktops keep the ConfigMgr page","The server page has a Logs tab: Windows Update, update install, servicing, restart and MSI events, CBS.log, DISM.log, WindowsUpdate.log (2012 R2) and the files Ivanti leaves in ProPatches, with error codes explained","Operators can uninstall a Windows update from a server's Installed tab, or copy the same PowerShell, as on a desktop (without the ConfigMgr steps)","Error code help on a server page talks about Ivanti (Scan now, Deploy, the server's logs) instead of ConfigMgr steps","Logs moved out of the SCCM section to just above Help, with a new Ivanti console log: every recent scan and deployment, whoever started it, with unreachable servers and failed patches","Restarts: click a column heading to sort, for example by last restart to deal with the oldest first","Restarts: final reminder and restart for devices already reminded or not restarted for 7 days: a notification and a restart in 15 minutes (type RESTART to confirm), with Cancel a restart. The page shows last restart and reminders sent. Never sent to medical devices","Patch calendar at the top of the menu combines both routes: Patch Tuesday, the day the SCCM script runs, each deployment ring's deadline (also listed under the calendar) and the Ivanti machine groups","Ivanti: new Machine groups page lists every group with its machines, patch date and last scan, searchable by server, with Scan now","Ivanti Discovery: + New host runs an asset scan of a new server and adds it to a Week N Day machine group, round robin over Week 2-5 unless you choose another","Ivanti: new Patch calendar page shows each machine group on the day it's patched, read from the group's name (Week N Day, for example Week 2 Wednesday 22:00), with how many of its servers are patched","Ivanti overview: Patched by today gives the running total for this patch cycle of servers whose group's patch date has passed and how many are patched, group by group","Ivanti: new Discovery page for machine groups starting with #: scan them whenever you need and see when each was last scanned. # groups are left out of the patch calendar and the group lists","Host troubleshooting for a server lists every Ivanti machine group it is in, with each group's next patch date","Servers: Deploy all missing is now Deploy updates, which lists the missing updates unticked with category, severity and product filters, and deploys only the ones you tick","Reporting dashboard: a Products button counts only the products you choose (for example Windows operating system only) in every key figure and chart, including earlier months","Options: general settings on top, SCCM settings on the left and Ivanti on the right. The device connection account is now called Client devices and servers, because servers use it too","Patch lookup by KB, CVE or bulletin ID against the Ivanti patch catalogue","Scans and deployments run as remote-action jobs, one at a time, with a reason in the audit log. Deploying is off until an operator turns it on, the Deploy dialog shows the template's restart behaviour, and names on the never-send list (medical devices) are refused","The menu is in three sections: Troubleshooting (Host troubleshooting and Remote actions, for both ConfigMgr and Ivanti), SCCM and Ivanti","Options has a new Ivanti Security Controls section and an Ivanti card under Connection accounts, with a connection test"]},{"version":"3.8.0","date":"2026-11-10","changes":["Run now and Dry run can be limited to some products: tick them in the Products list on the dialog (all ticked by default, with a filter box and Tick all / Untick all). The run gets -FilterByWsusProductName with the ticked names. Only shown when the deployment script has that parameter","The job for a run shows which products it covered, and the audit log names them","tools\\Add-SUMRunSwitches.ps1 is no longer part of the app: the app doesn't change the deployment script. -DryRun (and the exact-name product filter) are added to the script by whoever looks after it; the README lists what it needs"]},{"version":"3.7.0","date":"2026-10-29","changes":["Patching rings: a deployment collection is Early Adopters or Production when its name contains one of the words in Options > Patching rings (Early and Production by default), so ring figures no longer fall into Other collections when collections aren't named Prefix - Ring: Product","Overview: Desktops not in a patching ring lists desktops and laptops in neither ring, which get no monthly updates, split into active, not seen for 30 days and without the ConfigMgr client, with a device list and CSV download","Restarts: a new page listing every device ConfigMgr says is waiting for a restart, with the reason, last user, whether it is online and when it last reported","Restart reminders (operators): send the signed-in user a Windows notification from Software Center and/or the ConfigMgr restart countdown, to the devices you tick or to one device from Host troubleshooting. Results for each device are on Remote actions","Restart reminders only go to names that start with a standard device prefix, and never to names that start with a never-send prefix (medical devices). Both lists, the methods and the message are in Options > Restart reminders. The Restart the device fix also refuses never-send devices","Error codes: the list the app explains moved into error-codes.json and grew from 34 to about 140 codes (Windows Update, servicing, network and update server, Windows Installer, ConfigMgr client, connecting to devices, feature updates), each with steps to try","Error codes: add or change codes in data\\error-codes.json on the server, without updating the app. Your entries win over the built-in ones, are kept on upgrade, and show up within a minute. Mistakes in the file are reported and the built-in list keeps working","Error codes: Browse the list (next to Error code lookup) searches every code by number, name or meaning; decimal exit codes such as 1603 are matched to their 0x8007 form; codes can link to more detail"]},{"version":"3.6.0","date":"2026-10-15","changes":["Run now and Dry run are back on the Overview (operators): Run now runs the deployment script with -Force, saving a compliance snapshot first; Dry run runs it with -DryRun, changes nothing and lists what it would have done. tools\\Add-SUMRunSwitches.ps1 adds both switches to the deployment script (backed up and re-signed)","New Applications page: compliance of every application, package and task sequence deployment, separate from the monthly updates, with filters, a hide-0-targets tickbox, export and a per-device drill-down","Host troubleshooting: Client logs tab reads WUAHandler, UpdatesDeployment, AppEnforce and the other ConfigMgr client logs from the device, highlights problems and lists their error codes with what they mean; error code lookup; Applications tab","Host troubleshooting: Update errors section lists every failing update (from the client and from ConfigMgr, so it works when the device is off) with hover help on each error code and a fix dialog with steps, client actions and copyable PowerShell commands; Health checks flag the usual reasons a device stops patching (disk space, disabled services, stale policy or scan, uptime, cache size, not in a ring) with suggested fixes; operators can run each fix command on the device from the app as a tracked job (output on Remote actions, recorded in the audit log), or copy it to run by hand. Health checks is folded away and only reads disk, services and cache from the device when opened","Host troubleshooting: the restart check now reads the registry (Windows servicing, Windows Update, ConfigMgr, computer rename) as well as asking the ConfigMgr client, and shows why a restart is pending","Groups & deployments: the software update group list no longer times out (408) - it uses one WMI query instead of loading every group; tickbox to hide deployments with 0 targets; deployments and groups each show as soon as they arrive","Faster pages: update groups, deployments and applications are cached for 5 minutes (Refresh fetches fresh figures), responses are compressed, slow requests get 3 minutes instead of 30 seconds, and the host page shows the device summary before the slower update lists; the loading spinner turns at a normal speed","Options > Connection accounts: client devices can use the signed-in user's own account, as well as the app's account or a named account","Install-SUManager.ps1 -Upgrade: updates with no questions, saves the settings to a separate backup first and checks afterwards that settings, connection accounts, the break-glass account and compliance snapshots were all kept","Layout and wording: the side menu has Software Updates and Applications sections with Help at the bottom; Run now and Dry run sit in a small box at the top right of the Overview with the explanation on hover; page descriptions and the user guide are rewritten in plain English for Belfast Trust IT staff, and say 'device' throughout","The app's own logs (audit and troubleshooting) are written to the app folder's Logs folder instead of the deployment script's Logs folder; existing ones are moved across when 3.6.0 first starts. Logs the deployment script writes, including dry runs, stay where they are. The self-test checks the app can write to its Logs folder","Run password: Run now and Dry run ask for a separate password on top of operator rights, so only people who can get it (for example from the password vault) can start the deployment script. Set it under Options > Run password or with Install-SUManager.ps1 -ResetRunPassword. It's stored hashed, wrong tries are audited and five lock that person out for 15 minutes","Options: a Restart web server button in the Web server and certificate section, so the server can be restarted without changing a setting first","Overview > Patch compliance: each ring has a product picker where one or more products can be ticked, for example Windows 10 and Windows 11, so it can show just those products' compliance instead of every product the ring gets; All rings together adds up what the rings show. Snapshots now store each ring split by product","Overview > Windows security compliance: the share of devices with this month's Windows cumulative update (or a later one) installed, from what ConfigMgr says is installed rather than deployment status, so Office and .NET don't affect it. Also shows devices on this or last month's update, devices missing a deployed Critical or Important update and those missing one released over 14 days ago, devices that haven't reported in 14 days (counted separately), and a split by OS version. Stored in each compliance snapshot","Overview > Customise: put the Overview sections in any order and hide the ones you don't use; saved in your browser"]},{"version":"3.5.0","date":"2026-10-09","changes":["Uninstall: \"Show the PowerShell commands\" displays the exact steps the Uninstall button runs (exclusion, update-group removal, DISM/wusa removal and rescan), following the ticked options, to copy or download as .ps1 and run by hand","Logs > Support log: warnings and errors from the app and the deployment script in one list, with Copy for support and an option to hide server, account and group names and IP addresses","Polish: page titles in the browser tab, clearer messages when the web server can't be reached or a sign-in has expired, and copying that works even where the browser blocks the clipboard"]},{"version":"3.4.0","date":"2026-10-06","changes":["Overview: patch compliance for each deployment ring (Early Adopters, Production) and all rings together, with the trend, the change since the same day last cycle and the target","Options > Support information: a diagnostics report to copy or download for support requests - version, environment, settings, self-test, recent errors and logs, with names hidden by default; tools\\Get-SUMDiagnostics.ps1 writes the same report when the web page won't open","Visual polish across the app: calmer cards and tables, consistent buttons and inputs, clearer focus states and a comfortable width on large screens"]},{"version":"3.3.0","date":"2026-10-02","changes":["Options > Connection accounts: ConfigMgr and the client devices can each use their own account (picked from AD, tested before saving, password encrypted for this server), so the web server can run as a low-rights service account","Break-glass admin account: one non-AD sign-in for emergencies, with lock-out after five wrong passwords, a red banner while in use and every use logged; Install-SUManager.ps1 -ResetBreakGlass for when nobody can sign in","\"Run deployment now\" removed - the deployment only runs on its schedule, so Deploy-Updates.ps1 no longer needs a -Force switch","Host troubleshooting: Clear button for the recent computers list"]},{"version":"3.2.0","date":"2026-10-01","changes":["Install-SUManager.ps1: one line for the first install and every update - checks prerequisites, asks a few questions, writes config.psd1, sets up the service account, HTTPS certificate access, firewall and a self-restarting scheduled task, then checks the web server answers","Updates show what's new, back up the current version, keep config.psd1, data and the logo, and put the previous version back automatically if the new one doesn't start","-Status, -Rollback and -Uninstall switches; adopts copies installed by hand (NSSM or a scheduled task)","tools\\New-SUManagerPackage.ps1 builds the release zip, optionally signed for AllSigned servers","Trust logo added"]},{"version":"3.1.0","date":"2026-10-01","changes":["Compliance reporting: daily and pre-run snapshots keep compliance history after each month's deployment run removes the old deployments","Reporting dashboard with widgets you can show, hide and reorder: key figures against the target, monthly trend, progress through the cycle, status breakdown, most-missed updates, top error codes and repeat offenders","Device, deployment, missing-update and snapshot reports with CSV and Excel export, plus a full Excel workbook for any snapshot","Compliance history on Host troubleshooting and a compliance card on the Overview","\"Run deployment now\" saves a compliance snapshot first; scripts\\Invoke-SUMDeploymentRun.ps1 does the same for the scheduled task","User activity log: every action by every user, with filters and export - operators only","Reporting-only access group, for people who only need the reports","Options: step-by-step Active Directory guide, connection test, AD group finder and access checker","Options, User activity and the theme moved to a menu under your name; credits moved to Options > About","Dark theme restored to the original navy and teal; the light theme keeps the Trust colours","The Activity page is now called Remote actions"]},{"version":"3.0.1","date":"2026-10-01","changes":["Belfast Health and Social Care Trust branding: Trust purple light theme (default), optional dark and system themes, logo slot","New Options page: web server, HTTPS certificate, ConfigMgr connection, device connection timeouts, access groups and log level","Restart the web server from the browser after changing settings","New troubleshooting log (SUManager-Troubleshooting.log) with configurable detail level, request timings and full error details","Self-test that checks PowerShell, Pode, the ConfigMgr module, the SMS Provider, script folder, CSV files, scheduled task and certificate","Version numbering, change history and credits shown in the app","Built-in Help page with the user guide for non-technical staff","Device connections now honour a configurable timeout and preferred protocol (WinRM, DCOM or automatic)"]},{"version":"3.0.0","date":"2026-10-01","changes":["First release of the web interface for Deploy-Updates.ps1 (v2.0)","Overview, Host troubleshooting, Groups and deployments, Configuration, Logs and Activity pages","Remote uninstall of problem updates using DISM with a wusa.exe fallback, with audit logging"]},{"version":"2.0","date":"2023-05-27","changes":["Deploy-Updates.ps1 by Trevor Totten - automated monthly software update groups, packages and deployments"]}]}/*END_VERSION_JSON*/;
+const VERSION_INFO = /*VERSION_JSON*/{"name":"Software Update Manager","version":"3.10.1","released":"2026-12-14","credits":{"app":"Tim Mahood (Cyber Team Manager)","deploymentScript":"Trevor Totten"},"history":[{"version":"3.10.1","date":"2026-12-14","changes":["Fresh look: the stylesheet is rewritten as one consistent design instead of layers of overrides, with the same Trust purple (light) and navy and teal (dark)","Stat tiles, KPIs and figures share one style (no coloured side stripes); six tiles fit on a row","Quieter tables (sentence-case headers, softer row lines), softer alerts and badges, a compact sidebar, a pill-style theme switch, and dialogs with a footer bar","Fixed: a disabled red button (for example Start patching before PATCH is typed) showed no text"]},{"version":"3.10.0","date":"2026-12-14","changes":["Emergency patching (Troubleshooting > Emergency patching, operators only): push one update to a list of devices or a ConfigMgr device collection during an incident or for a new zero-day, with live progress for every device","Packages: upload a .msu, .cab, .msi, .msp or .exe (in 4 MB pieces, so large cumulative updates and dropped connections are fine) or add one already on a file share; signed files only by default; the SHA-256 is recorded and every device checks it before installing","Each device installs as SYSTEM through a one-off scheduled task started over WinRM: it copies the file from the package share as its computer account (or the server copies it over WinRM if it can't), checks free space, installs silently with no restart, and reports each step; exit codes are read as installed, restart needed, already installed or not needed","Batches: an optional pilot (5 by default) that pauses for a check, then 25 devices at a time; the deployment pauses by itself if 25% or more of a batch fails; Pause, Continue and Stop at any time; one emergency deployment at a time, up to 5,000 devices","Never-send (medical) devices are left out unless ticked, and are never restarted; the optional restart gives everyone else a 15-minute warning (shutdown /r /t 900)","Needs a reason and PATCH typed to confirm; everything goes in the audit log; Try again on the devices that failed, were offline or weren't reached; CSV export of every device","Options > Emergency patching: package share, batch and pilot size, pause threshold, install timeout, most devices and signed packages only (EmergencyPatching in config.psd1)"]},{"version":"3.9.2","date":"2026-11-13","changes":["Logs: switching to another log while one is still loading no longer shows the first log's entries under the new name (for example the deployment script log under 'Ivanti console')","Ivanti overview: when part of the snapshot fails, the warning says which part and why, instead of '[object Object]'","Logs: the Ivanti console activity log comes from the Ivanti snapshot (last 30 days), so it opens straight away; finished scans' and deployments' results are kept between snapshots","Ivanti snapshot: the background refresh only runs while someone has used the app in the last 30 minutes, so the console is left alone in the evenings and at weekends; the first page opened after that shows the last snapshot and starts a new one","Ivanti snapshot timings: each snapshot's total time and the time of each part are written to the troubleshooting log ('Ivanti snapshot finished in…') and kept in data\\ivanti\\runs.json (last 30); the i beside 'Read … ago' on the Ivanti overview shows the last run's breakdown and the ones before","Ivanti manual patching: deployments whose template name contains '(MP)' (Ivanti.ManualPatchMarker) only copy the patches, and the console leaves them in progress for good. The app now counts a server as finished once its files are copied ('Files copied'), shows those deployments as done on the Servers page, overview and logs, and stops following an app-started one once the files are copied","Sign out: in the menu under your name (bottom left). The browser forgets your sign-in and a You're signed out page offers Sign in again. Shown only when sign-in is on","Sign-in page: the app now has its own sign-in page (username, password, Sign in) instead of the browser's Windows sign-in box. Who can get in and what they can do is unchanged (AD groups, break-glass admin). The account is kept for that browser tab until it or the browser is closed, or Sign out. Fixed element IDs (username, password, loginButton, loginError) for password managers and CyberArk PSM. Options > Sign-in can switch back to the browser box (restart needed). The Excel / Power BI CSV feeds still use the standard sign-in box"]},{"version":"3.9.1","date":"2026-11-12","changes":["Ivanti: when the console can't be reached at all (certificate not trusted, name not found, port blocked) the connection test and Ivanti pages show the real reason instead of \"returned 0\"","Patch calendar shows straight away instead of waiting for the Ivanti overview; each group's patched count fills in when the overview is ready","Ivanti snapshot: the Ivanti pages (overview, Servers, Machine groups, Discovery, patch calendar) read a snapshot of the console taken in the background by a separate process, so they load straight away and never time out (408) on a big estate. A new snapshot is taken every few minutes when it's older than Ivanti.CacheMinutes, and on Refresh; the first one fills the pages in as each part is read. Servers' missing patches are read 8 at a time and each scan's machine list once. Host troubleshooting, scans and deployments still use the console directly","Host troubleshooting finds the device in the Ivanti snapshot instead of asking the console, so a desktop that isn't in Ivanti no longer waits on (or ties up the web server with) a slow console","Ivanti snapshot only reads the missing patches of servers scanned since the last snapshot (the rest are kept in data\\ivanti\\patches.json), and patch details (title, release date, CVEs) are kept once read (data\\ivanti\\patchmeta.json) and read several at a time, which also speeds up a server's page"]},{"version":"3.9.0","date":"2026-11-10","changes":["Ivanti Security Controls for server patching. New Ivanti overview dashboard (fully patched %, missing and critical patches, severity, trend, scan age, most common missing patches, worst servers, machine groups, operating systems and recent deployments). New Servers (Ivanti) page: every machine in the console with missing patches, last scan and OS end of life, with filters, a CSV export and the last 30 days of deployments and scans (open one to see each patch's result and error code)","Host troubleshooting shows a server (no ConfigMgr client, known to Ivanti) with Ivanti content only: details, checks (scan age, missing and critical patches, OS support, restart pending, last deployment result), missing and installed patches, its Ivanti deployment history with error codes, and (for operators) Scan now and Deploy. Desktops keep the ConfigMgr page","The server page has a Logs tab: Windows Update, update install, servicing, restart and MSI events, CBS.log, DISM.log, WindowsUpdate.log (2012 R2) and the files Ivanti leaves in ProPatches, with error codes explained","Operators can uninstall a Windows update from a server's Installed tab, or copy the same PowerShell, as on a desktop (without the ConfigMgr steps)","Error code help on a server page talks about Ivanti (Scan now, Deploy, the server's logs) instead of ConfigMgr steps","Logs moved out of the SCCM section to just above Help, with a new Ivanti console log: every recent scan and deployment, whoever started it, with unreachable servers and failed patches","Restarts: click a column heading to sort, for example by last restart to deal with the oldest first","Restarts: final reminder and restart for devices already reminded or not restarted for 7 days: a notification and a restart in 15 minutes (type RESTART to confirm), with Cancel a restart. The page shows last restart and reminders sent. Never sent to medical devices","Patch calendar at the top of the menu combines both routes: Patch Tuesday, the day the SCCM script runs, each deployment ring's deadline (also listed under the calendar) and the Ivanti machine groups","Ivanti: new Machine groups page lists every group with its machines, patch date and last scan, searchable by server, with Scan now","Ivanti Discovery: + New host runs an asset scan of a new server and adds it to a Week N Day machine group, round robin over Week 2-5 unless you choose another","Ivanti: new Patch calendar page shows each machine group on the day it's patched, read from the group's name (Week N Day, for example Week 2 Wednesday 22:00), with how many of its servers are patched","Ivanti overview: Patched by today gives the running total for this patch cycle of servers whose group's patch date has passed and how many are patched, group by group","Ivanti: new Discovery page for machine groups starting with #: scan them whenever you need and see when each was last scanned. # groups are left out of the patch calendar and the group lists","Host troubleshooting for a server lists every Ivanti machine group it is in, with each group's next patch date","Servers: Deploy all missing is now Deploy updates, which lists the missing updates unticked with category, severity and product filters, and deploys only the ones you tick","Reporting dashboard: a Products button counts only the products you choose (for example Windows operating system only) in every key figure and chart, including earlier months","Options: general settings on top, SCCM settings on the left and Ivanti on the right. The device connection account is now called Client devices and servers, because servers use it too","Patch lookup by KB, CVE or bulletin ID against the Ivanti patch catalogue","Scans and deployments run as remote-action jobs, one at a time, with a reason in the audit log. Deploying is off until an operator turns it on, the Deploy dialog shows the template's restart behaviour, and names on the never-send list (medical devices) are refused","The menu is in three sections: Troubleshooting (Host troubleshooting and Remote actions, for both ConfigMgr and Ivanti), SCCM and Ivanti","Options has a new Ivanti Security Controls section and an Ivanti card under Connection accounts, with a connection test"]},{"version":"3.8.0","date":"2026-11-10","changes":["Run now and Dry run can be limited to some products: tick them in the Products list on the dialog (all ticked by default, with a filter box and Tick all / Untick all). The run gets -FilterByWsusProductName with the ticked names. Only shown when the deployment script has that parameter","The job for a run shows which products it covered, and the audit log names them","tools\\Add-SUMRunSwitches.ps1 is no longer part of the app: the app doesn't change the deployment script. -DryRun (and the exact-name product filter) are added to the script by whoever looks after it; the README lists what it needs"]},{"version":"3.7.0","date":"2026-10-29","changes":["Patching rings: a deployment collection is Early Adopters or Production when its name contains one of the words in Options > Patching rings (Early and Production by default), so ring figures no longer fall into Other collections when collections aren't named Prefix - Ring: Product","Overview: Desktops not in a patching ring lists desktops and laptops in neither ring, which get no monthly updates, split into active, not seen for 30 days and without the ConfigMgr client, with a device list and CSV download","Restarts: a new page listing every device ConfigMgr says is waiting for a restart, with the reason, last user, whether it is online and when it last reported","Restart reminders (operators): send the signed-in user a Windows notification from Software Center and/or the ConfigMgr restart countdown, to the devices you tick or to one device from Host troubleshooting. Results for each device are on Remote actions","Restart reminders only go to names that start with a standard device prefix, and never to names that start with a never-send prefix (medical devices). Both lists, the methods and the message are in Options > Restart reminders. The Restart the device fix also refuses never-send devices","Error codes: the list the app explains moved into error-codes.json and grew from 34 to about 140 codes (Windows Update, servicing, network and update server, Windows Installer, ConfigMgr client, connecting to devices, feature updates), each with steps to try","Error codes: add or change codes in data\\error-codes.json on the server, without updating the app. Your entries win over the built-in ones, are kept on upgrade, and show up within a minute. Mistakes in the file are reported and the built-in list keeps working","Error codes: Browse the list (next to Error code lookup) searches every code by number, name or meaning; decimal exit codes such as 1603 are matched to their 0x8007 form; codes can link to more detail"]},{"version":"3.6.0","date":"2026-10-15","changes":["Run now and Dry run are back on the Overview (operators): Run now runs the deployment script with -Force, saving a compliance snapshot first; Dry run runs it with -DryRun, changes nothing and lists what it would have done. tools\\Add-SUMRunSwitches.ps1 adds both switches to the deployment script (backed up and re-signed)","New Applications page: compliance of every application, package and task sequence deployment, separate from the monthly updates, with filters, a hide-0-targets tickbox, export and a per-device drill-down","Host troubleshooting: Client logs tab reads WUAHandler, UpdatesDeployment, AppEnforce and the other ConfigMgr client logs from the device, highlights problems and lists their error codes with what they mean; error code lookup; Applications tab","Host troubleshooting: Update errors section lists every failing update (from the client and from ConfigMgr, so it works when the device is off) with hover help on each error code and a fix dialog with steps, client actions and copyable PowerShell commands; Health checks flag the usual reasons a device stops patching (disk space, disabled services, stale policy or scan, uptime, cache size, not in a ring) with suggested fixes; operators can run each fix command on the device from the app as a tracked job (output on Remote actions, recorded in the audit log), or copy it to run by hand. Health checks is folded away and only reads disk, services and cache from the device when opened","Host troubleshooting: the restart check now reads the registry (Windows servicing, Windows Update, ConfigMgr, computer rename) as well as asking the ConfigMgr client, and shows why a restart is pending","Groups & deployments: the software update group list no longer times out (408) - it uses one WMI query instead of loading every group; tickbox to hide deployments with 0 targets; deployments and groups each show as soon as they arrive","Faster pages: update groups, deployments and applications are cached for 5 minutes (Refresh fetches fresh figures), responses are compressed, slow requests get 3 minutes instead of 30 seconds, and the host page shows the device summary before the slower update lists; the loading spinner turns at a normal speed","Options > Connection accounts: client devices can use the signed-in user's own account, as well as the app's account or a named account","Install-SUManager.ps1 -Upgrade: updates with no questions, saves the settings to a separate backup first and checks afterwards that settings, connection accounts, the break-glass account and compliance snapshots were all kept","Layout and wording: the side menu has Software Updates and Applications sections with Help at the bottom; Run now and Dry run sit in a small box at the top right of the Overview with the explanation on hover; page descriptions and the user guide are rewritten in plain English for Belfast Trust IT staff, and say 'device' throughout","The app's own logs (audit and troubleshooting) are written to the app folder's Logs folder instead of the deployment script's Logs folder; existing ones are moved across when 3.6.0 first starts. Logs the deployment script writes, including dry runs, stay where they are. The self-test checks the app can write to its Logs folder","Run password: Run now and Dry run ask for a separate password on top of operator rights, so only people who can get it (for example from the password vault) can start the deployment script. Set it under Options > Run password or with Install-SUManager.ps1 -ResetRunPassword. It's stored hashed, wrong tries are audited and five lock that person out for 15 minutes","Options: a Restart web server button in the Web server and certificate section, so the server can be restarted without changing a setting first","Overview > Patch compliance: each ring has a product picker where one or more products can be ticked, for example Windows 10 and Windows 11, so it can show just those products' compliance instead of every product the ring gets; All rings together adds up what the rings show. Snapshots now store each ring split by product","Overview > Windows security compliance: the share of devices with this month's Windows cumulative update (or a later one) installed, from what ConfigMgr says is installed rather than deployment status, so Office and .NET don't affect it. Also shows devices on this or last month's update, devices missing a deployed Critical or Important update and those missing one released over 14 days ago, devices that haven't reported in 14 days (counted separately), and a split by OS version. Stored in each compliance snapshot","Overview > Customise: put the Overview sections in any order and hide the ones you don't use; saved in your browser"]},{"version":"3.5.0","date":"2026-10-09","changes":["Uninstall: \"Show the PowerShell commands\" displays the exact steps the Uninstall button runs (exclusion, update-group removal, DISM/wusa removal and rescan), following the ticked options, to copy or download as .ps1 and run by hand","Logs > Support log: warnings and errors from the app and the deployment script in one list, with Copy for support and an option to hide server, account and group names and IP addresses","Polish: page titles in the browser tab, clearer messages when the web server can't be reached or a sign-in has expired, and copying that works even where the browser blocks the clipboard"]},{"version":"3.4.0","date":"2026-10-06","changes":["Overview: patch compliance for each deployment ring (Early Adopters, Production) and all rings together, with the trend, the change since the same day last cycle and the target","Options > Support information: a diagnostics report to copy or download for support requests - version, environment, settings, self-test, recent errors and logs, with names hidden by default; tools\\Get-SUMDiagnostics.ps1 writes the same report when the web page won't open","Visual polish across the app: calmer cards and tables, consistent buttons and inputs, clearer focus states and a comfortable width on large screens"]},{"version":"3.3.0","date":"2026-10-02","changes":["Options > Connection accounts: ConfigMgr and the client devices can each use their own account (picked from AD, tested before saving, password encrypted for this server), so the web server can run as a low-rights service account","Break-glass admin account: one non-AD sign-in for emergencies, with lock-out after five wrong passwords, a red banner while in use and every use logged; Install-SUManager.ps1 -ResetBreakGlass for when nobody can sign in","\"Run deployment now\" removed - the deployment only runs on its schedule, so Deploy-Updates.ps1 no longer needs a -Force switch","Host troubleshooting: Clear button for the recent computers list"]},{"version":"3.2.0","date":"2026-10-01","changes":["Install-SUManager.ps1: one line for the first install and every update - checks prerequisites, asks a few questions, writes config.psd1, sets up the service account, HTTPS certificate access, firewall and a self-restarting scheduled task, then checks the web server answers","Updates show what's new, back up the current version, keep config.psd1, data and the logo, and put the previous version back automatically if the new one doesn't start","-Status, -Rollback and -Uninstall switches; adopts copies installed by hand (NSSM or a scheduled task)","tools\\New-SUManagerPackage.ps1 builds the release zip, optionally signed for AllSigned servers","Trust logo added"]},{"version":"3.1.0","date":"2026-10-01","changes":["Compliance reporting: daily and pre-run snapshots keep compliance history after each month's deployment run removes the old deployments","Reporting dashboard with widgets you can show, hide and reorder: key figures against the target, monthly trend, progress through the cycle, status breakdown, most-missed updates, top error codes and repeat offenders","Device, deployment, missing-update and snapshot reports with CSV and Excel export, plus a full Excel workbook for any snapshot","Compliance history on Host troubleshooting and a compliance card on the Overview","\"Run deployment now\" saves a compliance snapshot first; scripts\\Invoke-SUMDeploymentRun.ps1 does the same for the scheduled task","User activity log: every action by every user, with filters and export - operators only","Reporting-only access group, for people who only need the reports","Options: step-by-step Active Directory guide, connection test, AD group finder and access checker","Options, User activity and the theme moved to a menu under your name; credits moved to Options > About","Dark theme restored to the original navy and teal; the light theme keeps the Trust colours","The Activity page is now called Remote actions"]},{"version":"3.0.1","date":"2026-10-01","changes":["Belfast Health and Social Care Trust branding: Trust purple light theme (default), optional dark and system themes, logo slot","New Options page: web server, HTTPS certificate, ConfigMgr connection, device connection timeouts, access groups and log level","Restart the web server from the browser after changing settings","New troubleshooting log (SUManager-Troubleshooting.log) with configurable detail level, request timings and full error details","Self-test that checks PowerShell, Pode, the ConfigMgr module, the SMS Provider, script folder, CSV files, scheduled task and certificate","Version numbering, change history and credits shown in the app","Built-in Help page with the user guide for non-technical staff","Device connections now honour a configurable timeout and preferred protocol (WinRM, DCOM or automatic)"]},{"version":"3.0.0","date":"2026-10-01","changes":["First release of the web interface for Deploy-Updates.ps1 (v2.0)","Overview, Host troubleshooting, Groups and deployments, Configuration, Logs and Activity pages","Remote uninstall of problem updates using DISM with a wusa.exe fallback, with audit logging"]},{"version":"2.0","date":"2023-05-27","changes":["Deploy-Updates.ps1 by Trevor Totten - automated monthly software update groups, packages and deployments"]}]}/*END_VERSION_JSON*/;
 
 const Mock = (() => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
